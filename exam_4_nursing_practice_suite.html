@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Exam 4 Nursing Mastery Suite — Fluids, Electrolytes, ABGs & Nutrition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f4f7fb',
+              100: '#e6eef8',
+              200: '#c7d9ef',
+              500: '#3b6cb7',
+              600: '#2b5496',
+              700: '#214278',
+              800: '#19335c',
+              900: '#112340',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f6f7f9;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .card-shadow {
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+    }
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+
+  <!-- Top Navigation Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="returnToSetup()">
+        <div class="w-9 h-9 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Exam 4 Clinical Mastery</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">Fluids & Electrolytes • ABGs • Enteral/TPN & Nutrition</p>
+        </div>
+      </div>
+
+      <div id="headerStats" class="hidden items-center gap-3">
+        <div class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs sm:text-sm font-semibold">
+          Score: <span id="liveScore" class="text-indigo-600">0</span>/<span id="liveAnswered">0</span>
+        </div>
+        <button onclick="confirmExitQuiz()" class="text-xs sm:text-sm font-medium text-slate-500 hover:text-slate-800 px-2.5 py-1.5 rounded-lg hover:bg-slate-100 transition">
+          Setup
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== VIEW 1: SETUP DASHBOARD ==================== -->
+    <section id="setupView" class="fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 card-shadow border border-slate-200/80">
+        <div class="flex flex-wrap items-center gap-2 mb-3">
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-indigo-50 text-indigo-700 border border-indigo-100">60 Note-Verified Questions</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-100">Root-Cause NCLEX Scenarios</span>
+          <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-700 border border-amber-100">Active Recall Prompts</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight mb-2">
+          Customize Your Practice Session
+        </h2>
+        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+          Built strictly from your class notes covering <strong class="text-slate-800">Fluid & Electrolyte Imbalances, Arterial Blood Gases (ABGs), Dysphagia, Therapeutic Diets, Enteral Feeding, and TPN</strong>. Questions are stratified and interleaved on every run so NCLEX root-cause cases and Active Recall checks remain evenly mixed.
+        </p>
+
+        <!-- Topic Filter Selection -->
+        <div class="mb-6">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+            1. Focus Area
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5" id="topicSelector">
+            <button type="button" data-topic="ALL" onclick="selectTopic('ALL')" class="topic-btn active-topic text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 transition">
+              <div class="font-bold text-sm text-indigo-950">All Exam Topics</div>
+              <div class="text-xs text-indigo-700 mt-0.5">Full 60-question bank</div>
+            </button>
+            <button type="button" data-topic="Fluids & Electrolytes" onclick="selectTopic('Fluids & Electrolytes')" class="topic-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="font-bold text-sm text-slate-800">Fluids & Electrolytes</div>
+              <div class="text-xs text-slate-500 mt-0.5">Na, K, Ca, Mg, Cl, PO4</div>
+            </button>
+            <button type="button" data-topic="ABGs & Acid-Base" onclick="selectTopic('ABGs & Acid-Base')" class="topic-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="font-bold text-sm text-slate-800">ABGs & Acid-Base</div>
+              <div class="text-xs text-slate-500 mt-0.5">ROME, compensation, causes</div>
+            </button>
+            <button type="button" data-topic="Nutrition, Enteral & TPN" onclick="selectTopic('Nutrition, Enteral & TPN')" class="topic-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition">
+              <div class="font-bold text-sm text-slate-800">Nutrition & Tube/TPN</div>
+              <div class="text-xs text-slate-500 mt-0.5">GRV, dysphagia, TPN, diets</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Question Count Selection -->
+        <div class="mb-8">
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+            2. Number of Questions (Shuffled & Interleaved)
+          </label>
+          <div class="grid grid-cols-5 gap-2 sm:gap-3" id="countSelector">
+            <button type="button" data-count="10" onclick="selectCount(10)" class="count-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition">
+              10
+            </button>
+            <button type="button" data-count="20" onclick="selectCount(20)" class="count-btn py-3 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 font-bold text-indigo-900 text-sm sm:text-base transition">
+              20
+            </button>
+            <button type="button" data-count="30" onclick="selectCount(30)" class="count-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition">
+              30
+            </button>
+            <button type="button" data-count="40" onclick="selectCount(40)" class="count-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition">
+              40
+            </button>
+            <button type="button" data-count="60" onclick="selectCount(60)" class="count-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition">
+              Full 60
+            </button>
+          </div>
+          <p id="poolNotice" class="text-xs text-slate-500 mt-2">
+            Selected set will evenly interleave ~50% NCLEX Root-Cause Cases, ~25% Active Recall Prompts, and ~25% Concept Checks.
+          </p>
+        </div>
+
+        <!-- Start Button -->
+        <button type="button" onclick="startQuiz()" class="w-full py-4 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white font-bold text-base sm:text-lg shadow-md shadow-indigo-600/20 transition flex items-center justify-center gap-2.5">
+          <span>Start Shuffled Exam Session</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Study Blueprint Overview Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+            <h3 class="font-bold text-sm text-slate-900">50% NCLEX Root-Cause Cases</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Multi-layered scenarios requiring you to identify the hidden physiological mechanism driving the patient's primary presentation (e.g., hypomagnesemia blocking K+ repletion, refeeding shifts, NG suction alkalosis).
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+            <h3 class="font-bold text-sm text-slate-900">25% Active Recall Prompts</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Retrieve critical lab ranges, mnemonics (ROME, DRIED, WET, CATS), GRV cutoffs, and TPN safety intervals from memory before revealing the answer and self-grading.
+          </p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 card-shadow">
+          <div class="flex items-center gap-2.5 mb-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600"></span>
+            <h3 class="font-bold text-sm text-slate-900">25% Clinical Application</h3>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            Focused questions testing therapeutic diets, electrolyte-rich foods, aspiration precautions, and ABG/lab interpretation with full rationales for every option.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 2: QUIZ INTERFACE ==================== -->
+    <section id="quizView" class="hidden fade-in space-y-5">
+      <!-- Progress Bar & Metadata Header -->
+      <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200/80 card-shadow">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div class="flex items-center gap-2">
+            <span id="qCounter" class="text-sm font-bold text-slate-900">Question 1 of 20</span>
+            <span class="text-slate-300">•</span>
+            <span id="qTopicBadge" class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">Fluids & Electrolytes</span>
+          </div>
+          <span id="qTypeBadge" class="text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
+            NCLEX Root-Cause Analysis
+          </span>
+        </div>
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 card-shadow">
+        <!-- Stem -->
+        <div id="questionStem" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-6"></div>
+
+        <!-- Multiple Choice Container (NCLEX & Concept) -->
+        <div id="mcqContainer" class="space-y-3"></div>
+
+        <!-- Active Recall Container -->
+        <div id="recallContainer" class="hidden space-y-4">
+          <div>
+            <label for="recallInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+              Active Recall Check — Type your answer or key points from memory:
+            </label>
+            <textarea id="recallInput" rows="3" placeholder="Type what you recall before revealing the answer (optional, or test yourself mentally)..." class="w-full rounded-xl border border-slate-300 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-200 p-3.5 text-sm sm:text-base text-slate-800 placeholder:text-slate-400 transition outline-none"></textarea>
+          </div>
+          <div id="revealBtnWrap">
+            <button type="button" onclick="revealRecallAnswer()" class="w-full sm:w-auto py-3 px-6 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+              </svg>
+              <span>Reveal Answer & Self-Check</span>
+            </button>
+          </div>
+
+          <!-- Revealed Target Answer + Self Grade Buttons -->
+          <div id="recallRevealedBox" class="hidden space-y-4 fade-in">
+            <div class="p-4 sm:p-5 rounded-xl bg-amber-50/80 border border-amber-200">
+              <div class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-1">Target Note Recall Answer</div>
+              <div id="recallTargetAnswer" class="text-base sm:text-lg font-bold text-slate-900 leading-snug"></div>
+            </div>
+
+            <div id="selfGradeControls" class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+              <p class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-3">Honest Self-Assessment (Required to Continue):</p>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button type="button" onclick="gradeRecall(true)" class="py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                  <span>I Recalled This Correctly</span>
+                </button>
+                <button type="button" onclick="gradeRecall(false)" class="py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm transition flex items-center justify-center gap-2">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                  </svg>
+                  <span>I Missed It / Need Review</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Detailed Rationale Box (Appears after MCQ answer OR Recall reveal) -->
+        <div id="rationaleBox" class="hidden mt-6 pt-6 border-t border-slate-200 fade-in space-y-4">
+          <div id="resultBanner" class="px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2.5"></div>
+
+          <!-- Root Cause Callout for NCLEX Questions -->
+          <div id="rootCauseCallout" class="hidden p-4 rounded-xl bg-indigo-50/80 border border-indigo-200">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-indigo-800 mb-1 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              <span>Underlying Root Cause / Pathophysiology</span>
+            </div>
+            <p id="rootCauseText" class="text-sm text-indigo-950 font-medium leading-relaxed"></p>
+          </div>
+
+          <!-- Why Correct -->
+          <div class="p-4 rounded-xl bg-emerald-50/60 border border-emerald-200/80">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-800 mb-1">Why This Is Correct</div>
+            <p id="whyCorrectText" class="text-sm text-slate-800 leading-relaxed"></p>
+          </div>
+
+          <!-- Why Incorrect / Common Pitfalls -->
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/90">
+            <div id="whyWrongHeader" class="text-xs font-extrabold uppercase tracking-wider text-slate-700 mb-2">Why the Other Options Are Incorrect</div>
+            <ul id="whyWrongList" class="space-y-2 text-sm text-slate-700 leading-relaxed"></ul>
+          </div>
+        </div>
+
+        <!-- Next Question Navigation -->
+        <div id="nextBtnWrap" class="hidden mt-6 flex justify-end">
+          <button type="button" onclick="nextQuestion()" id="nextBtn" class="w-full sm:w-auto py-3.5 px-7 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm sm:text-base shadow-sm transition flex items-center justify-center gap-2">
+            <span id="nextBtnLabel">Next Question</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW 3: SUMMARY & REVIEW ==================== -->
+    <section id="summaryView" class="hidden fade-in space-y-6">
+      <div class="bg-white rounded-2xl p-6 sm:p-8 border border-slate-200/80 card-shadow text-center">
+        <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-indigo-50 text-indigo-600 font-extrabold text-2xl mb-4 border border-indigo-100" id="summaryBadgeIcon">
+          ✓
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-1">Session Complete!</h2>
+        <p class="text-sm text-slate-500 mb-6" id="summarySubtitle">Here is your clinical performance breakdown across Exam 4 topics.</p>
+
+        <div class="grid grid-cols-3 gap-3 sm:gap-4 max-w-lg mx-auto mb-8">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-indigo-600" id="finalPct">0%</div>
+            <div class="text-xs font-semibold text-slate-500 mt-1">Overall Score</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700" id="finalCorrect">0</div>
+            <div class="text-xs font-semibold text-emerald-700 mt-1">Correct</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/70 border border-rose-200">
+            <div class="text-2xl sm:text-3xl font-extrabold text-rose-700" id="finalMissed">0</div>
+            <div class="text-xs font-semibold text-rose-700 mt-1">Needs Review</div>
+          </div>
+        </div>
+
+        <!-- Breakdown Grids -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-left mb-8">
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Performance by Topic</h3>
+            <div id="topicBreakdownList" class="space-y-2.5 text-sm"></div>
+          </div>
+          <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 border border-slate-200">
+            <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-3">Performance by Question Style</h3>
+            <div id="typeBreakdownList" class="space-y-2.5 text-sm"></div>
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button type="button" onclick="startQuiz()" class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm sm:text-base shadow-sm transition">
+            Take Another Shuffled Set
+          </button>
+          <button type="button" onclick="returnToSetup()" class="w-full sm:w-auto py-3.5 px-6 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-300 font-bold text-sm sm:text-base transition">
+            Change Question Count / Topic
+          </button>
+        </div>
+      </div>
+
+      <!-- Missed Questions Review Section -->
+      <div id="missedReviewSection" class="space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="text-lg font-extrabold text-slate-900">Missed & Flagged Questions Review</h3>
+          <span id="missedCountPill" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-800">0 Items</span>
+        </div>
+        <div id="missedQuestionsContainer" class="space-y-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Custom Modal for Confirmations (No alert()/confirm() used) -->
+  <div id="exitModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl border border-slate-200 fade-in">
+      <h3 class="text-lg font-bold text-slate-900 mb-2">Return to Quiz Setup?</h3>
+      <p class="text-sm text-slate-600 mb-5">Your current session progress will be cleared and you can select a new question count or topic.</p>
+      <div class="flex justify-end gap-2.5">
+        <button type="button" onclick="closeExitModal()" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition">Cancel</button>
+        <button type="button" onclick="confirmReturnToSetup()" class="px-4 py-2 rounded-xl text-sm font-bold bg-indigo-600 text-white hover:bg-indigo-700 transition">Yes, Return</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * ============================================================================
+     * MASTER QUESTION BANK (60 QUESTIONS STRICTLY FROM UPLOADED CLASS NOTES)
+     * - 30 NCLEX Root-Cause Clinical Judgment Questions ('nclex')
+     * - 15 Active Recall Prompts ('recall')
+     * - 15 Conceptual & Clinical Application Questions ('concept')
+     * - Zero ABO/Rh blood reactions or specific IV fluid type questions included.
+     * ============================================================================
+     */
+    const QUESTION_BANK = [
+      // 1. NCLEX - Fluids & Electrolytes
+      {
+        id: 1,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient admitted with severe alcoholism and malnutrition has a serum potassium of 2.9 mEq/L. Despite receiving prescribed potassium supplementation, repeat labs show the potassium remains at 3.0 mEq/L. Which underlying imbalance must the nurse evaluate and address so potassium levels can normalize?',
+        options: [
+          'Hypomagnesemia (< 1.5 mEq/L)',
+          'Hypernatremia (> 145 mEq/L)',
+          'Hypercalcemia (> 10.5 mg/dL)',
+          'Hyperchloremia (> 106 mEq/L)'
+        ],
+        correctIndex: 0,
+        rootCause: 'Potassium and magnesium frequently deplete together (especially in alcoholism and malnutrition). Magnesium is required as a cofactor for cellular sodium-potassium pump function; if potassium will not correct, you must check and replace magnesium first.',
+        whyCorrect: 'According to the clinical pearls in your notes, K+ and Mg2+ often deplete together, and if potassium fails to correct with replacement, the nurse must check and replace magnesium.',
+        whyWrong: [
+          'Hypernatremia reflects a water deficit or sodium excess, not a cofactor block preventing intracellular potassium retention.',
+          'Hypercalcemia causes depressed reflexes and constipation, and does not prevent potassium repletion.',
+          'Hyperchloremia accompanies metabolic acidosis or dehydration and does not block potassium correction.'
+        ]
+      },
+      // 2. Active Recall - ABGs & Acid-Base
+      {
+        id: 2,
+        type: 'recall',
+        topic: 'ABGs & Acid-Base',
+        stem: 'State the ROME mnemonic used to interpret Arterial Blood Gases (ABGs), along with the normal reference ranges for pH, PaCO2, and HCO3- from your class notes.',
+        targetAnswer: 'ROME = Respiratory Opposite (pH and PaCO2 move in opposite directions), Metabolic Equal (pH and HCO3- move in the same direction). Normal ranges: pH 7.35–7.45 | PaCO2 35–45 mmHg | HCO3- 22–26 mEq/L (notes also list 22–28 mEq/L).',
+        whyCorrect: 'Remembering that CO2 is acidic (respiratory) and HCO3- is alkaline (metabolic) allows rapid identification of primary acid-base disorders using directional arrows.',
+        whyWrong: [
+          'Common Pitfall 1: Confusing PaCO2 (35–45 mmHg) with PaO2 (80–100 mmHg).',
+          'Common Pitfall 2: Reversing the arrows—in respiratory disorders, high CO2 (acid) drives pH down (opposite directions).'
+        ]
+      },
+      // 3. Concept - Nutrition, Enteral & TPN
+      {
+        id: 3,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A client with dysphagia following a stroke requires thickened liquids to prevent aspiration. Which bedside intervention is the highest nursing priority during and immediately after the client eats?',
+        options: [
+          'Maintain the head of the bed elevated at 30° to 45° during feeding and for 30–60 minutes afterward.',
+          'Encourage the client to tilt their head backward when swallowing to help gravity move liquid down.',
+          'Offer thin liquids through a straw between bites to clear food pocketed in the cheeks.',
+          'Place the client in a supine position immediately after meals to promote gastric emptying.'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes emphasize keeping the head of the bed elevated at 30°–45° during feeding and for at least 30–60 minutes afterward to protect the airway and reduce aspiration risk.',
+        whyWrong: [
+          'Tilting the head backward opens the airway and worsens aspiration; a slight chin tuck toward the chest narrows the airway opening.',
+          'Thin liquids and straws increase aspiration risk in dysphagia; thickened liquids (nectar-, honey-, or pudding-thick) are prescribed instead.',
+          'Lying flat (supine) immediately after eating drastically increases reflux and aspiration risk.'
+        ]
+      },
+      // 4. NCLEX - ABGs & Acid-Base
+      {
+        id: 4,
+        type: 'nclex',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A postoperative patient receiving frequent IV opioid analgesia becomes drowsy with a respiratory rate of 8 breaths/min. ABGs reveal pH 7.28, PaCO2 54 mmHg, and HCO3- 24 mEq/L. What is the underlying physiological process causing this ABG result?',
+        options: [
+          'Opioid-induced hypoventilation is causing retention of acidic CO2 in the blood.',
+          'Excessive renal excretion of bicarbonate is lowering blood pH.',
+          'Hyperventilation from pain is blowing off too much carbonic acid.',
+          'Anaerobic metabolism is generating excess lactic acid.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Opioids depress the central respiratory drive, causing hypoventilation. Because CO2 is naturally acidic, inadequate exhalation leads to CO2 accumulation (hypercapnia), driving pH below 7.35 (uncompensated respiratory acidosis).',
+        whyCorrect: 'pH is low (<7.35) and PaCO2 is elevated (>45 mmHg) in opposite directions (ROME = Respiratory Opposite), caused directly by opioid-induced respiratory depression.',
+        whyWrong: [
+          'HCO3- is 24 mEq/L (normal), indicating the kidneys have not caused this imbalance nor had days to compensate yet.',
+          'Hyperventilation lowers PaCO2 and causes respiratory alkalosis (pH > 7.45), the opposite of this patient’s presentation.',
+          'Lactic acidosis lowers HCO3- (metabolic acidosis), whereas here HCO3- is completely normal.'
+        ]
+      },
+      // 5. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 5,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'According to your Gastric Residual Volume (GRV) management table, what are the exact nursing actions for: (1) GRV < 250 mL, (2) GRV 250–499 mL, and (3) GRV ≥ 500 mL?',
+        targetAnswer: '• < 250 mL: Return aspirate to stomach, flush tube with water, and continue feeding.\n• 250–499 mL: Return aspirate, hold feeding temporarily, and recheck residual in 1 hour.\n• ≥ 500 mL: Hold feeding immediately, keep HOB elevated, and contact the provider.',
+        whyCorrect: 'Returning aspirated gastric juices (unless ≥500 mL or per policy) prevents depletion of hydrochloric acid and potassium, while holding feeds at ≥500 mL prevents regurgitation and aspiration pneumonia.',
+        whyWrong: [
+          'Common Pitfall 1: Discarding residuals < 500 mL, which causes electrolyte/acid loss (hypokalemia and metabolic alkalosis).',
+          'Common Pitfall 2: Continuing tube feedings when GRV is ≥ 500 mL.'
+        ]
+      },
+      // 6. Concept - Fluids & Electrolytes
+      {
+        id: 6,
+        type: 'concept',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with chronic kidney disease has a serum calcium level of 8.1 mg/dL. Which dietary selection best supports increasing dietary calcium intake based on your class notes?',
+        options: [
+          'Tofu, dark green leafy vegetables, and canned sardines with bones',
+          'Processed canned soups, bacon, and white bread',
+          'Bananas, baked potatoes, and orange juice',
+          'Apple juice, gelatin, and clear broth'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes specifically highlight tofu, dark green leafy vegetables, dairy, fortified plant milks, and canned fish/sardines with bones as key dietary sources for hypocalcemia.',
+        whyWrong: [
+          'Canned soups, processed meats, and breads are high-sodium foods that must be avoided in fluid overload and hypernatremia.',
+          'Bananas, potatoes, and oranges are classic high-potassium foods used for hypokalemia.',
+          'Apple juice, gelatin, and broth are clear liquids lacking significant calcium.'
+        ]
+      },
+      // 7. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 7,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A severely malnourished patient with a non-functional GI tract is started on Total Parenteral Nutrition (TPN). Within 48 hours, the patient develops severe muscle weakness, shallow respirations, and cardiac arrhythmias. Lab work reveals low phosphate, low potassium, and low magnesium. What underlying mechanism explains these acute findings?',
+        options: [
+          'Refeeding syndrome: rapid glucose infusion stimulates insulin, driving phosphate, potassium, and magnesium into cells.',
+          'Rebound hypoglycemia: the TPN infusion rate is too slow for the patient’s basal metabolic rate.',
+          'Osmotic diuresis: high amino acid content is causing excessive renal excretion of calcium.',
+          'Metabolic alkalosis: excess lipid administration is binding free hydrogen ions in the plasma.'
+        ],
+        correctIndex: 0,
+        rootCause: 'In Refeeding Syndrome, administering high-concentration dextrose to a starved patient triggers a surge of insulin. Insulin rapidly shifts glucose—along with phosphate, potassium, and magnesium—from the bloodstream into the cells, causing acute serum depletion and diaphragm/cardiac weakness.',
+        whyCorrect: 'Your notes identify Refeeding Syndrome during TPN initiation as rapid cellular uptake of glucose driving potassium, magnesium, and phosphate into cells, leading to hypophosphatemia (weak diaphragm/respiratory failure), hypokalemia, and hypomagnesemia.',
+        whyWrong: [
+          'Rebound hypoglycemia occurs when TPN is stopped abruptly, not 48 hours after starting an infusion.',
+          'Renal failure causes hyperphosphatemia and hyperkalemia, whereas this patient has intracellular shifts causing low levels.',
+          'TPN lipids do not cause metabolic alkalosis by binding hydrogen ions.'
+        ]
+      },
+      // 8. Active Recall - Fluids & Electrolytes
+      {
+        id: 8,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Recall the normal serum reference ranges from your notes for all six major electrolytes: Sodium (Na+), Potassium (K+), Calcium (Ca2+), Magnesium (Mg2+), Chloride (Cl-), and Phosphate (PO4).',
+        targetAnswer: '• Sodium (Na+): 135–145 mEq/L\n• Potassium (K+): 3.5–5.0 mEq/L\n• Calcium (Ca2+): 8.6–10.2 mg/dL (notes also cite 9.0–10.5 mg/dL)\n• Magnesium (Mg2+): 1.5–2.5 mEq/L\n• Chloride (Cl-): 98–106 mEq/L\n• Phosphate (PO4): 2.5–4.5 mg/dL (notes also cite 2.0–4.5 mg/dL)',
+        whyCorrect: 'Mastering exact normal thresholds is essential for spotting subtle shifts before life-threatening neurological or cardiac complications develop.',
+        whyWrong: [
+          'Common Pitfall 1: Confusing Magnesium (1.5–2.5 mEq/L) with Phosphate (2.5–4.5 mg/dL).',
+          'Common Pitfall 2: Forgetting that small shifts in Potassium (3.5–5.0 mEq/L) trigger lethal arrhythmias.'
+        ]
+      },
+      // 9. Concept - ABGs & Acid-Base
+      {
+        id: 9,
+        type: 'concept',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A client with diabetic ketoacidosis (DKA) presents with deep, rapid respirations (Kussmaul respirations). What is the physiological purpose of this breathing pattern?',
+        options: [
+          'To blow off acidic carbon dioxide (PaCO2) as a rapid respiratory compensation for metabolic acidosis',
+          'To retain carbon dioxide so carbonic acid levels increase in the arterial blood',
+          'To stimulate the kidneys to excrete bicarbonate ions within 15 minutes',
+          'To prevent ionized calcium from binding to serum albumin'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'In metabolic acidosis (low pH, low HCO3-), the lungs compensate rapidly (within minutes to hours) by increasing rate and depth of breathing (Kussmaul respirations) to exhale acidic CO2 and raise blood pH.',
+        whyWrong: [
+          'Retaining CO2 would worsen acidosis; the lungs exhale CO2 to reduce acid load.',
+          'Renal compensation is slow (hours to 3 days), and in acidosis the kidneys retain—not excrete—bicarbonate.',
+          'Alkalosis (not acidosis) increases calcium-albumin binding and lowers ionized calcium.'
+        ]
+      },
+      // 10. NCLEX - Fluids & Electrolytes
+      {
+        id: 10,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Following a total thyroidectomy, a patient reports numbness and tingling around the mouth and fingertips. When the nurse inflates a blood pressure cuff on the upper arm, the patient’s hand and wrist spasm inward. Which underlying complication caused these assessment findings?',
+        options: [
+          'Inadvertent damage or removal of the parathyroid glands causing acute hypocalcemia',
+          'Excessive aldosterone secretion causing acute hypernatremia and water retention',
+          'Over-hydration during surgery causing dilutional hyponatremia',
+          'Thyroid hormone surge causing hypermagnesemia and depressed reflexes'
+        ],
+        correctIndex: 0,
+        rootCause: 'The parathyroid glands sit directly behind the thyroid and secrete Parathyroid Hormone (PTH) to maintain serum calcium. Radical neck or thyroid surgery can injure the parathyroids, causing PTH to drop and triggering acute hypocalcemia (manifesting as perioral paresthesia and a positive Trousseau’s sign).',
+        whyCorrect: 'Perioral numbness/tingling and carpopedal spasm with a BP cuff (Trousseau’s sign) are classic signs of hypocalcemia, which commonly results from hypoparathyroidism after thyroidectomy.',
+        whyWrong: [
+          'Aldosterone excess causes sodium retention and potassium wasting, not carpopedal spasm.',
+          'Hyponatremia causes headache, lethargy, and confusion rather than positive Chvostek’s/Trousseau’s signs.',
+          'Hypermagnesemia causes flaccid muscles and decreased reflexes, the exact opposite of neuromuscular excitability/tetany.'
+        ]
+      },
+      // 11. Active Recall - Fluids & Electrolytes
+      {
+        id: 11,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'What do the mnemonics "DRIED" (Hypovolemia) and "WET" (Hypervolemia) stand for, and what is the single most reliable non-invasive indicator of fluid volume status?',
+        targetAnswer: '• DRIED (Hypovolemia): Dehydrated, Rapid HR, Increased thirst, Electrolyte imbalance, Decreased BP/urine.\n• WET (Hypervolemia): Weight gain, Edema, Trouble breathing.\n• Most reliable non-invasive indicator: Daily weight (measured same time, same scale, same clothing).',
+        whyCorrect: 'Daily weights accurately reflect fluid gain or loss (1 L of fluid ≈ 1 kg), whereas intake/output records can miss insensible losses through skin and lungs.',
+        whyWrong: [
+          'Common Pitfall 1: Relying solely on skin turgor in older adults instead of daily weight and orthostatic vitals.',
+          'Common Pitfall 2: Forgetting that insensible fluid losses (respirations, evaporation) are not easily measured.'
+        ]
+      },
+      // 12. Concept - Nutrition, Enteral & TPN
+      {
+        id: 12,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A nurse has just inserted a nasogastric (NG) feeding tube at the bedside. Which action must be completed before administering the initial enteral feeding or medication through the tube?',
+        options: [
+          'Obtain an abdominal X-ray to confirm gastric placement.',
+          'Inject 30 mL of air into the tube while auscultating over the epigastrium.',
+          'Flush the tube with 60 mL of tap water and observe for coughing.',
+          'Submerge the proximal end of the tube in a cup of water to check for bubbling.'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes state that an abdominal X-ray is the gold standard and mandatory confirmation before initiating any feedings or medications through a newly placed NG tube.',
+        whyWrong: [
+          'Auscultation of air over the epigastrium is unreliable and explicitly prohibited in your notes because air sounds can transmit from the lungs or esophagus.',
+          'Flushing with water before confirming placement risks severe aspiration pneumonia if the tube is in the airway.',
+          'Submerging the tube in water is an unsafe, outdated practice that can cause water aspiration.'
+        ]
+      },
+      // 13. NCLEX - ABGs & Acid-Base
+      {
+        id: 13,
+        type: 'nclex',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A patient with severe gastroenteritis has had continuous nasogastric (NG) tube suctioning for 3 days. The nurse notes muscle cramps, shallow respirations, and ABG results of pH 7.49, PaCO2 47 mmHg, and HCO3- 32 mEq/L. What is the primary mechanism behind this acid-base disturbance?',
+        options: [
+          'Loss of hydrochloric gastric acid via NG suctioning has caused metabolic alkalosis, with mild respiratory hypoventilation compensating.',
+          'Diarrhea has caused excessive bicarbonate loss, triggering metabolic acidosis.',
+          'Anxiety from the NG tube has caused hyperventilation and respiratory alkalosis.',
+          'Renal failure has caused hydrogen ion retention and respiratory acidosis.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Gastric secretions are rich in hydrochloric acid (HCl) and potassium. Prolonged NG suction removes stomach acid, leaving an excess of base (HCO3- > 26–28) and raising pH > 7.45 (metabolic alkalosis). The lungs compensate by slowing respirations (hypoventilation), slightly raising PaCO2 to 47 mmHg.',
+        whyCorrect: 'pH is alkalotic (7.49) and HCO3- is elevated (32 mEq/L) in the same direction (ROME = Metabolic Equal). Loss of gastric acid from vomiting or NG suction is a classic cause of metabolic alkalosis.',
+        whyWrong: [
+          'Prolonged diarrhea causes loss of lower-GI bicarbonate, resulting in metabolic acidosis (low pH, low HCO3-).',
+          'Hyperventilation lowers PaCO2 (<35 mmHg); here PaCO2 is elevated (47 mmHg) due to compensatory hypoventilation.',
+          'Respiratory acidosis has a low pH (<7.35), whereas this patient’s pH is elevated at 7.49.'
+        ]
+      },
+      // 14. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 14,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'What are the two nursing memory cues for NG tube insertion and removal ("Swallow Way Down" and "Hold Breath Way Up"), and what pH value confirms gastric aspirate during ongoing bedside checks?',
+        targetAnswer: '• Insertion ("Swallow Way Down"): Tilt chin slightly toward chest (narrows airway) and have patient sip water/swallow repeatedly while advancing.\n• Removal ("Hold Breath Way Up"): Have patient take a deep breath and hold it (closes epiglottis over trachea) while smoothly pulling tube out.\n• Gastric aspirate pH: Acidic, typically ≤ 5.0–5.5.',
+        whyCorrect: 'Coordinating swallowing with chin flexion guides the tube into the esophagus, while breath-holding closes the epiglottis so dripping gastric contents are not aspirated during removal.',
+        whyWrong: [
+          'Common Pitfall 1: Asking the patient to tilt their head back during NG insertion, which opens the trachea.',
+          'Common Pitfall 2: Expecting an alkaline pH (>7); intestinal or respiratory secretions are alkaline, whereas gastric fluid is acidic (≤5.5).'
+        ]
+      },
+      // 15. Concept - Fluids & Electrolytes
+      {
+        id: 15,
+        type: 'concept',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A client with end-stage renal disease has a serum potassium of 6.4 mEq/L and tall, peaked T waves on the ECG. Which medication does the nurse anticipate administering first to immediately protect the heart muscle from lethal arrhythmias?',
+        options: [
+          'IV Calcium gluconate',
+          'Oral Kayexalate (sodium polystyrene sulfonate)',
+          'Subcutaneous regular insulin alone without glucose',
+          'Spironolactone (potassium-sparing diuretic)'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes specify that IV calcium gluconate is administered in hyperkalemia for immediate cardiac membrane stabilization to prevent arrhythmias (it does not lower serum K+, it protects the myocardium).',
+        whyWrong: [
+          'Kayexalate removes potassium via stool, which takes hours and does not immediately stabilize the cardiac membrane.',
+          'Insulin is given WITH glucose (dextrose) to shift potassium into cells while preventing severe hypoglycemia.',
+          'Spironolactone is a potassium-sparing diuretic that worsens hyperkalemia.'
+        ]
+      },
+      // 16. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 16,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A client receiving continuous Total Parenteral Nutrition (TPN) via a central venous catheter is due for a new TPN bag, but the pharmacy reports a 90-minute delay in compounding. What is the priority nursing action to prevent an acute complication?',
+        options: [
+          'Infuse Dextrose 10% in Water (D10W) at the same rate as the TPN until the new bag arrives.',
+          'Clamp the central line and flush with normal saline every 30 minutes until TPN is delivered.',
+          'Administer a bolus of subcutaneous regular insulin to maintain metabolic equilibrium.',
+          'Increase the lipid emulsion infusion rate to compensate for the missing dextrose.'
+        ],
+        correctIndex: 0,
+        rootCause: 'TPN contains hypertonic dextrose that stimulates high levels of endogenous insulin production. If TPN stops abruptly or runs dry, excess circulating insulin remains active and causes severe rebound hypoglycemia.',
+        whyCorrect: 'Your notes explicitly instruct: if the next TPN bag is delayed, hang Dextrose 10% in Water (D10W) at the same infusion rate until TPN arrives to prevent rebound hypoglycemia.',
+        whyWrong: [
+          'Clamping the line abruptly stops dextrose delivery while high endogenous insulin levels cause dangerous hypoglycemia.',
+          'Giving insulin without dextrose would precipitate life-threatening hypoglycemic coma.',
+          'Lipids do not supply dextrose to match the patient’s elevated endogenous insulin.'
+        ]
+      },
+      // 17. Active Recall - Fluids & Electrolytes
+      {
+        id: 17,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Explain the "CATS go numb" mnemonic for Hypocalcemia and name the two classic bedside physical assessment signs tested for neuromuscular excitability.',
+        targetAnswer: '• CATS go numb: Convulsions, Arrhythmias (prolonged QT), Tetany, Spasms/Stridor, and numbness/tingling (perioral and extremities).\n• Two bedside signs: Chvostek’s sign (facial twitch when tapping the facial nerve/cheek) and Trousseau’s sign (carpopedal spasm when inflating a BP cuff).',
+        whyCorrect: 'Low extracellular calcium increases nerve and muscle membrane excitability, producing early paresthesias and positive Chvostek’s/Trousseau’s signs before progressing to laryngospasm or seizures.',
+        whyWrong: [
+          'Common Pitfall 1: Confusing Chvostek’s (cheek tap) with Trousseau’s (BP cuff inflation).',
+          'Common Pitfall 2: Applying hypocalcemia signs to hypercalcemia (hypercalcemia causes depressed reflexes and muscle weakness).'
+        ]
+      },
+      // 18. Concept - Nutrition, Enteral & TPN
+      {
+        id: 18,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'During a nutritional history interview, a patient appears defensive about recent unintentional weight loss. Which nursing statement demonstrates therapeutic, nonjudgmental communication based on your study notes?',
+        options: [
+          '"Tell me about what you typically eat in a day and any challenges that have made eating difficult lately."',
+          '"Why didn’t you tell your provider sooner that you stopped eating regular meals?"',
+          '"You really need to eat more protein if you want your surgical incision to heal properly."',
+          '"Why do you skip breakfast when you know you are underweight?"'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes instruct nurses to avoid "why" questions (which sound accusatory and trigger defensiveness) and instead use open-ended questions like "Tell me about what you typically eat in a day."',
+        whyWrong: [
+          '"Why" questions sound accusatory and create barriers to honest dietary reporting.',
+          'Lecturing the patient dismisses underlying socioeconomic, psychological, or physiological barriers.',
+          'Asking "why do you skip..." puts the patient on the defensive.'
+        ]
+      },
+      // 19. NCLEX - Fluids & Electrolytes
+      {
+        id: 19,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'An older adult with a history of heart failure is being treated for severe hypovolemia caused by prolonged diarrhea. During rapid fluid resuscitation, the nurse notes new bibasilar crackles, dyspnea, and a drop in oxygen saturation. What is the priority nursing interpretation?',
+        options: [
+          'Rapid fluid administration has shifted the patient into fluid volume overload and acute pulmonary edema.',
+          'The patient is developing hypokalemic respiratory muscle paralysis.',
+          'Insensible fluid loss through the lungs is worsening dehydration.',
+          'Hypernatremia is pulling water out of the alveoli into the interstitial space.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Older adults and patients with cardiac or renal impairment have reduced capacity to handle sudden intravascular volume expansion. Rapid fluid replacement can overwhelm the left ventricle, backing fluid up into the pulmonary alveoli (pulmonary edema).',
+        whyCorrect: 'Your notes highlight that auscultating the lungs for crackles is the priority safety check during fluid replacement because rapid hydration in older adults or cardiac patients can quickly cause fluid overload and pulmonary edema.',
+        whyWrong: [
+          'While diarrhea causes potassium loss, new bibasilar crackles and dyspnea during fluid resuscitation directly signify pulmonary fluid overload ("WET").',
+          'Crackles indicate excess fluid in the airways, not worsening dehydration.',
+          'Hypernatremia causes cellular shrinkage and thirst, not pulmonary crackles during IV hydration.'
+        ]
+      },
+      // 20. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 20,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'According to your TPN & Central Line protocols, how often must (1) TPN IV tubing and filter be changed, and (2) transparent central line dressings be changed?',
+        targetAnswer: '• TPN IV tubing and filter: Every 24 hours (to prevent microbial colonization in the high-dextrose solution).\n• Central line transparent dressing: Every 3 days (or immediately if damp, loose, or soiled) using sterile technique.',
+        whyCorrect: 'High glucose concentration in TPN makes tubing an ideal medium for bacterial growth, requiring strict sterile technique, a dedicated lumen, and 24-hour tubing changes.',
+        whyWrong: [
+          'Common Pitfall 1: Using standard 72–96 hour IV tubing intervals for TPN instead of every 24 hours.',
+          'Common Pitfall 2: Piggybacking medications or drawing blood from the dedicated TPN lumen.'
+        ]
+      },
+      // 21. Concept - ABGs & Acid-Base
+      {
+        id: 21,
+        type: 'concept',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A patient experiencing an acute panic attack is breathing at 36 breaths/min and reports lightheadedness and tingling in the fingers. Which ABG pattern does the nurse expect?',
+        options: [
+          'pH 7.51, PaCO2 28 mmHg, HCO3- 24 mEq/L',
+          'pH 7.29, PaCO2 52 mmHg, HCO3- 25 mEq/L',
+          'pH 7.31, PaCO2 38 mmHg, HCO3- 17 mEq/L',
+          'pH 7.48, PaCO2 42 mmHg, HCO3- 31 mEq/L'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Hyperventilation from anxiety/panic blows off excessive acidic CO2, dropping PaCO2 (<35 mmHg) and raising pH (>7.45) — uncompensated respiratory alkalosis. Alkalosis also decreases ionized calcium, causing fingertip tingling.',
+        whyWrong: [
+          'pH 7.29 with PaCO2 52 is respiratory acidosis (hypoventilation).',
+          'pH 7.31 with HCO3- 17 is metabolic acidosis.',
+          'pH 7.48 with HCO3- 31 is metabolic alkalosis.'
+        ]
+      },
+      // 22. NCLEX - Fluids & Electrolytes
+      {
+        id: 22,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with chronic renal failure presents with muscle spasms, perioral numbness, and a positive Chvostek’s sign. Lab results show Phosphate 6.8 mg/dL and Calcium 7.9 mg/dL. What underlying physiological relationship explains the patient’s hypocalcemia?',
+        options: [
+          'Failing kidneys cannot excrete phosphate, and elevated phosphate inversely drives serum calcium down.',
+          'Excessive renal calcium excretion is stimulating parathyroid hormone to retain phosphate.',
+          'Metabolic alkalosis in renal failure is increasing free ionized calcium.',
+          'Renal failure causes excessive vitamin D activation, binding serum calcium.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Calcium and phosphate share an inverse relationship. In renal failure, impaired phosphate excretion causes hyperphosphatemia (>4.5 mg/dL), which binds calcium and reduces active vitamin D activation, resulting in reciprocal hypocalcemia.',
+        whyCorrect: 'Your notes emphasize that phosphate and calcium have an inverse relationship, and hyperphosphatemia (most commonly from renal failure) manifests primarily through reciprocal hypocalcemia (tetany, Chvostek’s/Trousseau’s signs).',
+        whyWrong: [
+          'Renal failure causes phosphate retention and decreased—not increased—calcium.',
+          'Renal failure causes metabolic acidosis, not alkalosis.',
+          'Damaged kidneys fail to activate vitamin D, further worsening hypocalcemia.'
+        ]
+      },
+      // 23. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 23,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'List the adult BMI cutoff ranges from your notes for: Underweight, Healthy/Normal Weight, Overweight, Obesity Class I, Obesity Class II, and Obesity Class III (Severe).',
+        targetAnswer: '• Underweight: < 18.5 kg/m²\n• Healthy / Normal: 18.5–24.9 kg/m²\n• Overweight: 25.0–29.9 kg/m²\n• Obesity Class I: 30.0–34.9 kg/m²\n• Obesity Class II: 35.0–39.9 kg/m²\n• Obesity Class III (Severe): ≥ 40.0 kg/m²',
+        whyCorrect: 'BMI is a foundational anthropometric screening metric, though your notes remind nurses to interpret it alongside clinical judgment (muscle mass, edema, age).',
+        whyWrong: [
+          'Common Pitfall 1: Starting Overweight at 24.0 instead of 25.0 kg/m².',
+          'Common Pitfall 2: Treating BMI as a standalone diagnostic measure without checking serum albumin, muscle wasting, or edema.'
+        ]
+      },
+      // 24. Concept - Nutrition, Enteral & TPN
+      {
+        id: 24,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A patient recovering from abdominal surgery is prescribed a Clear Liquid diet. Which meal tray contains only appropriate items for this diet?',
+        options: [
+          'Chicken broth, apple juice, plain gelatin, and hot tea',
+          'Cream of potato soup, vanilla ice cream, and cranberry juice',
+          'Milk, plain yogurt, strained cream soup, and popsicles',
+          'Mashed potatoes, scrambled eggs, and pear nectar'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Clear liquids include transparent fluids that leave minimal residue: broth, gelatin, clear juices (apple, cranberry), tea, water, and popsicles.',
+        whyWrong: [
+          'Cream soups and ice cream contain dairy/opaque solids and belong to a Full Liquid diet.',
+          'Milk, yogurt, and strained cream soups are Full Liquid items, not Clear Liquid.',
+          'Mashed potatoes and scrambled eggs belong to a Pureed or Soft diet.'
+        ]
+      },
+      // 25. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 25,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A patient receiving continuous enteral tube feedings develops frequent watery diarrhea 12 hours after the infusion rate was doubled. The patient has no fever and a soft, non-tender abdomen. What is the most appropriate initial nursing action?',
+        options: [
+          'Slow down the enteral infusion titration rate and verify that the formula is at room temperature.',
+          'Immediately discontinue all enteral nutrition and request Total Parenteral Nutrition (TPN).',
+          'Discard all future gastric residual aspirates to reduce gastrointestinal fluid volume.',
+          'Heat the enteral formula in the microwave before administering to slow bowel motility.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Advancing hyperosmolar enteral formula too rapidly draws water into the intestinal lumen via osmosis, causing osmotic diarrhea without infection.',
+        whyCorrect: 'Your notes state that diarrhea during enteral feeding is commonly caused by advancing the infusion rate too rapidly or giving hyperosmolar formula too fast; slowing the titration rate gives the bowel time to adapt.',
+        whyWrong: [
+          '"If the gut works, use it"—switching to TPN is unnecessary and carries much higher infection/metabolic risks.',
+          'Discarding gastric residuals depletes hydrochloric acid and potassium and does not treat rate-induced diarrhea.',
+          'Your notes explicitly state to warm formula to room temperature and NEVER microwave it (risk of hot spots/burns and protein breakdown).'
+        ]
+      },
+      // 26. Active Recall - Fluids & Electrolytes
+      {
+        id: 26,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'What are the four main routes of fluid loss categorized into Sensible (measurable) vs. Insensible (not easily measured), and what are the four dehydration severity percentages by body weight loss?',
+        targetAnswer: '• Sensible (measurable): Urine, stool, wound drainage, NG suction.\n• Insensible (not easily measured): Skin (evaporation/sweat) and lungs (breathing).\n• Severity by % weight loss: 2% = Mild | 5% = Moderate | 8% = Severe | 15% = Life-threatening.',
+        whyCorrect: 'Recognizing insensible losses (which increase with fever, heat, and hyperventilation) prevents underestimating fluid deficits when reviewing I&O charts.',
+        whyWrong: [
+          'Common Pitfall 1: Classifying wound drainage or NG suction as insensible; both are measurable (sensible).',
+          'Common Pitfall 2: Confusing the dehydration percentage scale (2%, 5%, 8%, 15%).'
+        ]
+      },
+      // 27. Concept - Fluids & Electrolytes
+      {
+        id: 27,
+        type: 'concept',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Which assessment finding is the earliest sensitive indicator of reduced renal perfusion in a patient developing hypovolemia?',
+        options: [
+          'Urine output less than 30 mL/hr',
+          'Sunken eyeballs and tenting skin turgor over the sternum',
+          'Severe hypotension with a systolic BP below 70 mmHg',
+          'Loss of 15% of baseline body weight'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes identify decreased urine output (< 30 mL/hr) as the earliest sensitive clinical indicator of reduced renal perfusion during hypovolemia, triggering ADH and aldosterone release.',
+        whyWrong: [
+          'Poor skin turgor is a later sign and can be unreliable in older adults due to natural loss of skin elasticity.',
+          'Marked hypotension is a late, decompensated sign of hypovolemic shock after tachycardia and oliguria.',
+          '15% body weight loss represents life-threatening dehydration, not an early warning sign.'
+        ]
+      },
+      // 28. NCLEX - Fluids & Electrolytes
+      {
+        id: 28,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with severe hyponatremia (Na+ 118 mEq/L) due to SIADH is receiving sodium correction therapy. Why is the nurse’s primary safety focus ensuring the serum sodium level is not raised too rapidly?',
+        options: [
+          'Rapid correction of hyponatremia pulls water out of brain cells too quickly, risking osmotic demyelination.',
+          'Rapid sodium elevation causes acute respiratory alkalosis and tetany.',
+          'Increasing serum sodium too quickly triggers massive renal potassium retention.',
+          'Rapid sodium correction causes immediate liver failure and ascites.'
+        ],
+        correctIndex: 0,
+        rootCause: 'In chronic or severe hyponatremia, brain cells adapt to low extracellular osmolality. Raising serum sodium too rapidly creates a sudden hypertonic extracellular shift that dehydrates brain neurons and causes irreversible osmotic demyelination syndrome.',
+        whyCorrect: 'Your notes explicitly warn: "Never correct sodium too rapidly (risk of osmotic demyelination)" when treating hyponatremia, and always monitor neurological status.',
+        whyWrong: [
+          'Rapid correction of hypernatremia causes cerebral edema; rapid correction of hyponatremia causes osmotic demyelination.',
+          'Sodium correction does not cause respiratory alkalosis or hyperkalemia.',
+          'Ascites in liver disease is caused by low serum albumin and portal hypertension, not sodium correction.'
+        ]
+      },
+      // 29. Active Recall - ABGs & Acid-Base
+      {
+        id: 29,
+        type: 'recall',
+        topic: 'ABGs & Acid-Base',
+        stem: 'Compare the speed and primary mechanisms of Respiratory vs. Renal (Metabolic) acid-base compensation.',
+        targetAnswer: '• Respiratory compensation: FAST (minutes to hours) — lungs alter rate and depth of breathing to retain or exhale acidic CO2.\n• Renal (metabolic) compensation: SLOW (hours to days, up to ~3 days) — kidneys excrete or retain H+ ions and excrete or form/retain HCO3- (bicarbonate).',
+        whyCorrect: 'Understanding compensation timelines helps distinguish acute uncompensated ABGs (normal HCO3- in acute respiratory failure) from chronic compensated states (elevated HCO3- in chronic COPD).',
+        whyWrong: [
+          'Common Pitfall 1: Expecting the kidneys to normalize pH within an hour of an acute asthma attack.',
+          'Common Pitfall 2: Forgetting that when pH is low (acidosis), kidneys excrete H+ and retain HCO3-.'
+        ]
+      },
+      // 30. Concept - Nutrition, Enteral & TPN
+      {
+        id: 30,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A nurse is preparing to administer three separate oral medications via a patient’s PEG feeding tube. Which technique prevents tube clogging and drug-nutrient interactions?',
+        options: [
+          'Flush the tube with water before the first medication, between each individual medication, and after the final medication.',
+          'Crush all three medications together, mix them directly into the enteral feeding bag, and infuse slowly.',
+          'Flush the tube once with 10 mL of cranberry juice after giving all three medications simultaneously.',
+          'Administer all medications together without flushing if the patient is on a continuous tube feeding.'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes state: never mix medications into the feeding bag, and flush with water before and after medications as well as between different medications to prevent interactions and clogging.',
+        whyWrong: [
+          'Mixing medications into the feeding bag can alter drug bioavailability, curdle formula, and clog the tube.',
+          'Acidic juices can precipitate proteins in enteral formula and clog the tube; plain water is used.',
+          'Skipping flushes between medications risks chemical incompatibility and tube occlusion.'
+        ]
+      },
+      // 31. NCLEX - Fluids & Electrolytes
+      {
+        id: 31,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with cirrhosis and severe hypoalbuminemia (albumin 2.1 g/dL) exhibits 3+ pitting peripheral edema and ascites, yet also has tachycardia, orthostatic hypotension, and concentrated urine. How does the nurse explain this seemingly contradictory clinical picture?',
+        options: [
+          'Low serum albumin reduces intravascular oncotic pressure, causing fluid to leak into interstitial/third spaces while leaving the blood vessels volume-depleted.',
+          'Excessive aldosterone is simultaneously causing diabetes insipidus and water intoxication.',
+          'High serum albumin is pulling water out of the interstitial space into the venous system.',
+          'Cirrhosis causes hypercalcemia, which produces both edema and polyuria.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Albumin maintains osmotic (oncotic) pressure inside blood vessels. In liver cirrhosis, low albumin allows fluid to escape into interstitial tissues (edema) and the peritoneal cavity (ascites/third-spacing), causing intravascular hypovolemia despite total-body fluid overload.',
+        whyCorrect: 'Your notes highlight this exact clinical pearl: "Cirrhosis can produce both fluid volume excess and fluid volume deficit due to low plasma proteins (albumin)."',
+        whyWrong: [
+          'Aldosterone promotes sodium/water retention, not diabetes insipidus.',
+          'Cirrhosis impairs protein synthesis, causing low—not high—serum albumin.',
+          'Edema and ascites are driven by low plasma oncotic pressure, not hypercalcemia.'
+        ]
+      },
+      // 32. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 32,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'According to your notes, what are the 4 main clinical indications for Total Parenteral Nutrition (TPN) and its typical 24-hour infusion volume?',
+        targetAnswer: '• Indications: (1) Debilitating illness > 2 weeks, (2) Loss of ≥ 10% body weight, (3) Serum albumin < 3.5 g/dL, (4) Severe nitrogen loss due to burns/wounds or non-functional GI tract (e.g., paralytic ileus, severe pancreatitis, short bowel syndrome).\n• Typical 24-hour infusion volume: 2.5 to 3 L per 24 hours.',
+        whyCorrect: 'Because TPN carries high risks of sepsis, refeeding syndrome, and hyperglycemia, it is reserved strictly for patients who meet clinical malnutrition criteria and cannot use their GI tract.',
+        whyWrong: [
+          'Common Pitfall 1: Choosing TPN for a patient with dysphagia who still has a functional GI tract (use enteral tube feeding instead).',
+          'Common Pitfall 2: Forgetting the albumin cutoff (< 3.5 g/dL) and weight loss cutoff (10%).'
+        ]
+      },
+      // 33. Concept - Fluids & Electrolytes
+      {
+        id: 33,
+        type: 'concept',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with a history of heart failure is prescribed a loop diuretic and has a serum potassium of 3.1 mEq/L. Which clinical manifestations should the nurse monitor for?',
+        options: [
+          'Muscle cramps/weakness, decreased bowel motility (ileus), shallow respirations, and cardiac arrhythmias',
+          'Tall peaked T waves, widened QRS complexes, and hyperactive bowel sounds',
+          'Positive Chvostek’s sign, hyperreflexia, and carpopedal spasm',
+          'Bounding pulses, distended neck veins, and hypertension'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Hypokalemia (< 3.5 mEq/L) slows neuromuscular and smooth muscle excitability, producing skeletal muscle weakness/cramps, paralytic ileus, shallow breathing, and dangerous cardiac arrhythmias.',
+        whyWrong: [
+          'Tall peaked T waves and widened QRS complexes are classic ECG signs of hyperkalemia (> 5.0 mEq/L).',
+          'Chvostek’s sign and carpopedal spasm indicate hypocalcemia.',
+          'Bounding pulses, JVD, and hypertension describe fluid volume overload ("WET").'
+        ]
+      },
+      // 34. NCLEX - ABGs & Acid-Base
+      {
+        id: 34,
+        type: 'nclex',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A patient with a 20-year history of severe COPD has baseline ABGs showing pH 7.36, PaCO2 58 mmHg, and HCO3- 33 mEq/L. Which physiological mechanism explains why the pH is within the normal range despite marked hypercapnia?',
+        options: [
+          'Full renal compensation: the kidneys have retained bicarbonate and excreted hydrogen ions over days to normalize pH.',
+          'Acute hyperventilation: the lungs have blown off excess carbon dioxide over the past 10 minutes.',
+          'Metabolic alkalosis is the primary disorder, and the lungs are retaining CO2 to compensate.',
+          'Chemical buffers have permanently neutralized all carbonic acid in the plasma.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Chronic CO2 retention in COPD creates chronic respiratory acidosis. Over several days, the kidneys compensate by retaining alkaline HCO3- (33 mEq/L) and excreting H+, bringing the pH back into the normal 7.35–7.45 range (fully compensated respiratory acidosis).',
+        whyCorrect: 'pH is normal (7.36, slightly on the acidic side of 7.40), PaCO2 is elevated (58 mmHg), and HCO3- is elevated (33 mEq/L), demonstrating full renal compensation for chronic respiratory acidosis.',
+        whyWrong: [
+          'If the lungs were blowing off CO2, PaCO2 would be low (<35 mmHg), not 58 mmHg.',
+          'pH is 7.36 (acidic side of 7.40), confirming acidosis—not alkalosis—as the primary driving disorder.',
+          'Chemical buffers act within seconds but cannot sustain long-term compensation without renal bicarbonate retention.'
+        ]
+      },
+      // 35. Active Recall - Fluids & Electrolytes
+      {
+        id: 35,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Identify the primary functions of the four key fluid-regulating hormones in your notes: ADH (vasopressin), Aldosterone, Atrial Natriuretic Peptide (ANP), and Parathyroid Hormone (PTH).',
+        targetAnswer: '• ADH (Pituitary): Conserves water in renal collecting ducts to maintain serum osmolality.\n• Aldosterone (Adrenal): Promotes Na+ and water reabsorption while excreting K+ in the distal tubule.\n• ANP (Heart atria): Secreted in response to high atrial pressure/volume; promotes Na+ and water excretion to lower volume/BP.\n• PTH (Parathyroid): Increases serum Ca2+ and lowers serum PO4.',
+        whyCorrect: 'These four hormones govern intravascular volume, blood pressure, serum osmolality, and calcium-phosphate balance.',
+        whyWrong: [
+          'Common Pitfall 1: Confusing ANP (lowers volume) with Aldosterone/ADH (increases volume).',
+          'Common Pitfall 2: Forgetting that Aldosterone causes potassium excretion alongside sodium retention.'
+        ]
+      },
+      // 36. Concept - Nutrition, Enteral & TPN
+      {
+        id: 36,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A client with iron-deficiency anemia is prescribed oral iron supplements and counseled on dietary iron sources. Which pairing best enhances non-heme iron absorption according to your notes?',
+        options: [
+          'Spinach and fortified cereal served with fresh strawberries or orange slices (Vitamin C)',
+          'Red meat served with a calcium-rich antacid and hot black tea',
+          'Fortified cereal served with high-dose magnesium supplements',
+          'Legumes served with low-fat milk and phosphorus binders'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes explicitly highlight pairing iron-rich foods (red meat, poultry, fish, fortified cereals, legumes, spinach) with Vitamin C (citrus, strawberries, kiwi, broccoli, tomatoes) to improve absorption.',
+        whyWrong: [
+          'Antacids reduce gastric acidity needed for iron absorption.',
+          'Magnesium supplements do not enhance iron absorption.',
+          'Calcium in milk can compete with iron absorption, whereas Vitamin C actively promotes it.'
+        ]
+      },
+      // 37. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 37,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A patient receiving long-term home enteral nutrition via a PEG tube suddenly develops severe abdominal pain, abdominal rigidity, and formula leakage around the stoma site during an infusion. What is the priority nursing action?',
+        options: [
+          'Immediately stop the enteral feeding infusion and assess the abdomen and stoma site.',
+          'Flush the PEG tube forcefully with 60 mL of warm water to clear a suspected clog.',
+          'Decrease the infusion rate by half and recheck gastric residual in 2 hours.',
+          'Administer an antacid through the PEG tube and place the patient supine.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Acute severe abdominal pain, rigidity, and stoma leakage during chronic PEG feeding indicate potential tube migration into the peritoneal cavity, bowel obstruction, or peritonitis.',
+        whyCorrect: 'Your notes specify: "Severe abdominal pain, cramping, rigidity, or leakage around the stoma site during chronic PEG feeding may signal tube migration, peritonitis, or bowel obstruction. Immediately stop the infusion and assess the abdomen and stoma site."',
+        whyWrong: [
+          'Flushing forcefully could infuse fluid directly into the peritoneal cavity if the tube has migrated.',
+          'Continuing the feed at a slower rate risks worsening chemical peritonitis.',
+          'Placing the patient supine increases aspiration risk and does not address potential tube displacement.'
+        ]
+      },
+      // 38. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 38,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'List the 4 Fat-Soluble Vitamins, the Water-Soluble Vitamins, and the recommended daily fat intake percentage from your nutrition notes.',
+        targetAnswer: '• Fat-Soluble Vitamins: Vitamins A, D, E, and K.\n• Water-Soluble Vitamins: Vitamin C, B-complex, B12, and Folate (folic acid).\n• Recommended Daily Fat Intake: 20–35% of total daily calories (while limiting saturated fat).',
+        whyCorrect: 'Fat-soluble vitamins (A, D, E, K) are stored in adipose tissue and require dietary lipids for absorption, whereas water-soluble vitamins must be replenished regularly.',
+        whyWrong: [
+          'Common Pitfall 1: Classifying Vitamin C or B12 as fat-soluble.',
+          'Common Pitfall 2: Recommending < 10% total fat instead of the 20–35% guideline.'
+        ]
+      },
+      // 39. Concept - Fluids & Electrolytes
+      {
+        id: 39,
+        type: 'concept',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Which laboratory panel is most consistent with a patient experiencing Fluid Volume Deficit (Hypovolemia) due to inadequate water intake and fever?',
+        options: [
+          'Elevated hematocrit, elevated BUN, and elevated urine specific gravity (> 1.030)',
+          'Decreased hematocrit, decreased BUN, and dilute urine specific gravity (< 1.005)',
+          'Decreased serum sodium, decreased serum osmolality, and low BUN',
+          'Normal hematocrit, low urine specific gravity, and decreased serum creatinine'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Loss of intravascular water concentrates blood components (hemoconcentration = ↑ H&H and ↑ BUN, often BUN:Creatinine > 20:1) while kidneys conserve water, producing concentrated urine (↑ specific gravity > 1.030).',
+        whyWrong: [
+          'Decreased hematocrit and dilute urine indicate fluid volume overload (hemodilution), not deficit.',
+          'Decreased sodium and osmolality reflect water excess (hyponatremia), whereas water-deficit dehydration causes hypernatremia.',
+          'Low urine specific gravity indicates dilute urine from excess fluid or diabetes insipidus, not water-conservation dehydration.'
+        ]
+      },
+      // 40. NCLEX - Fluids & Electrolytes
+      {
+        id: 40,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A bedbound patient with metastatic breast cancer to the bone develops lethargy, severe constipation, polyuria, and depressed deep tendon reflexes. Which underlying electrolyte imbalance is driving these symptoms?',
+        options: [
+          'Hypercalcemia (> 10.2–10.5 mg/dL) caused by bone metastasis and prolonged immobilization',
+          'Hypocalcemia (< 8.6 mg/dL) caused by vitamin D toxicity',
+          'Hypomagnesemia (< 1.5 mEq/L) caused by increased neuromuscular excitability',
+          'Hyperkalemia (> 5.0 mEq/L) caused by excessive renal excretion'
+        ],
+        correctIndex: 0,
+        rootCause: 'Bone metastasis destroys bone matrix and releases stored calcium into the bloodstream, compounded by prolonged immobilization which accelerates bone resorption. High extracellular calcium depresses neuromuscular and GI smooth muscle excitability.',
+        whyCorrect: 'Your notes list prolonged immobilization and cancer (metastasis to bone or PTH-related peptide) as primary causes of hypercalcemia, which presents with muscle weakness, ↓ DTRs, constipation, polyuria/polydipsia, lethargy, and shortened QT.',
+        whyWrong: [
+          'Hypocalcemia causes hyperactive reflexes, muscle spasms, and tetany—the opposite of depressed DTRs and constipation.',
+          'Hypomagnesemia causes hyperreflexia and tremors, not depressed reflexes.',
+          'Hyperkalemia is caused by impaired—not excessive—renal excretion.'
+        ]
+      },
+      // 41. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 41,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'What are the two unintentional weight loss thresholds that signify clinical malnutrition risk, and what is the primary physiological role of serum albumin in fluid balance?',
+        targetAnswer: '• Malnutrition weight loss thresholds: > 5% unintentional weight loss in 1 month OR > 10% in 6 months.\n• Role of serum albumin: Maintains intravascular osmotic (oncotic) pressure to keep fluid inside blood vessels; low albumin (< 3.5 g/dL) allows fluid to leak out, causing peripheral edema.',
+        whyCorrect: 'Tracking percentage weight change over 1 and 6 months identifies acute vs. chronic protein-calorie malnutrition, while serum albumin links protein status directly to third-spacing and edema.',
+        whyWrong: [
+          'Common Pitfall 1: Reversing the timeframes (> 5% in 1 month, > 10% in 6 months).',
+          'Common Pitfall 2: Assuming edema is always caused by cardiac failure when low serum albumin (< 3.5 g/dL) is the underlying driver.'
+        ]
+      },
+      // 42. Concept - ABGs & Acid-Base
+      {
+        id: 42,
+        type: 'concept',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A client arrives in the emergency department after ingesting an unknown quantity of aspirin (salicylate) tablets. Early blood gas analysis shows pH 7.49, PaCO2 29 mmHg, and HCO3- 23 mEq/L. How does the nurse classify this ABG?',
+        options: [
+          'Uncompensated Respiratory Alkalosis',
+          'Uncompensated Metabolic Alkalosis',
+          'Partially Compensated Respiratory Acidosis',
+          'Fully Compensated Metabolic Acidosis'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Salicylate toxicity initially stimulates the respiratory center, causing hyperventilation (PaCO2 < 35 mmHg) and raising pH (> 7.45). Because HCO3- (23 mEq/L) is still normal, it is uncompensated respiratory alkalosis.',
+        whyWrong: [
+          'In metabolic alkalosis, HCO3- would be elevated (> 26–28 mEq/L) in the same direction as pH.',
+          'Respiratory acidosis has a low pH (< 7.35) and high PaCO2 (> 45 mmHg).',
+          'Metabolic acidosis has a low pH and low HCO3-.'
+        ]
+      },
+      // 43. NCLEX - Fluids & Electrolytes
+      {
+        id: 43,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient receiving IV magnesium sulfate for severe preeclampsia develops shallow respirations (10 breaths/min), absent deep tendon reflexes, and hypotension. Which emergency antidote must the nurse prepare to administer?',
+        options: [
+          'IV Calcium gluconate',
+          'IV Potassium chloride',
+          'Oral Sodium polystyrene sulfonate (Kayexalate)',
+          'Subcutaneous Regular insulin'
+        ],
+        correctIndex: 0,
+        rootCause: 'Excess serum magnesium (> 2.5 mEq/L) blocks acetylcholine release at the neuromuscular junction, causing flaccid paralysis, loss of DTRs, and respiratory depression. Calcium acts as a direct physiological antagonist to magnesium at the neuromuscular junction.',
+        whyCorrect: 'Your notes specify that IV calcium is the direct antagonist used to reverse magnesium toxicity (hypermagnesemia), alongside stopping magnesium sources and supporting ventilation.',
+        whyWrong: [
+          'IV potassium treats hypokalemia and would worsen cardiac conduction issues if given inappropriately.',
+          'Kayexalate binds potassium in the GI tract, not magnesium.',
+          'Insulin shifts potassium and phosphate into cells, not magnesium.'
+        ]
+      },
+      // 44. Active Recall - Fluids & Electrolytes
+      {
+        id: 44,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'What are the two mandatory safety rules before and during IV Potassium (K+) administration, and what is the minimum hourly urine output required?',
+        targetAnswer: '1. Verify adequate urine output (≥ 30 mL/hr) before infusing potassium (oliguria causes toxic hyperkalemia).\n2. NEVER administer potassium via IV push or bolus — always dilute and infuse via an infusion pump while monitoring continuous ECG.',
+        whyCorrect: 'Because 80–90% of potassium is excreted by the kidneys, infusing potassium into an oliguric patient (< 30 mL/hr) rapidly causes lethal cardiac arrest.',
+        whyWrong: [
+          'Common Pitfall 1: Administering IV potassium when urine output is < 30 mL/hr.',
+          'Common Pitfall 2: Pushing undiluted potassium via syringe, which causes immediate fatal cardiac arrest.'
+        ]
+      },
+      // 45. Concept - Nutrition, Enteral & TPN
+      {
+        id: 45,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'Which landmark sequence is used to accurately measure the required insertion length of a nasogastric (NG) tube prior to insertion?',
+        options: [
+          'Tip of the nose → earlobe → xiphoid process',
+          'Corner of the mouth → angle of the jaw → umbilicus',
+          'Bridge of the nose → sternal notch → costal margin',
+          'Earlobe → tip of the nose → mid-clavicular line'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes specify measuring from the tip of the nose to the earlobe to the xiphoid process to determine proper gastric insertion length.',
+        whyWrong: [
+          'Measuring to the umbilicus is far too long and risks coiling in the stomach or advancing into the duodenum unintentionally.',
+          'The sternal notch and costal margin are not standard NG tube measurement landmarks.',
+          'Starting at the earlobe rather than the tip of the nose omits the nasal passage distance.'
+        ]
+      },
+      // 46. NCLEX - ABGs & Acid-Base
+      {
+        id: 46,
+        type: 'nclex',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A patient with severe metabolic acidosis (pH 7.21, PaCO2 26 mmHg, HCO3- 11 mEq/L) also has a serum potassium of 5.8 mEq/L despite normal kidney function. What underlying cellular shift explains the elevated serum potassium?',
+        options: [
+          'Excess extracellular hydrogen ions enter cells to be buffered, forcing intracellular potassium out into the bloodstream.',
+          'Kussmaul respirations are causing the kidneys to reabsorb potassium from the urine.',
+          'Low bicarbonate directly stimulates skeletal muscle breakdown.',
+          'Hypoventilation is preventing potassium from entering red blood cells.'
+        ],
+        correctIndex: 0,
+        rootCause: 'During acidosis, high concentrations of positively charged H+ ions move into cells to buffer blood pH. To maintain electrical neutrality across the cell membrane, positively charged K+ ions shift out of cells into the serum, causing hyperkalemia.',
+        whyCorrect: 'Your notes list hyperkalemia as a classic manifestation of both respiratory and metabolic acidosis due to transcellular H+/K+ exchange.',
+        whyWrong: [
+          'Kussmaul respirations blow off CO2 and do not increase renal potassium reabsorption.',
+          'Low bicarbonate is the result of acid buffering, not a trigger for rhabdomyolysis.',
+          'The patient is hyperventilating (PaCO2 26 mmHg), not hypoventilating.'
+        ]
+      },
+      // 47. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 47,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'What are the key clinical signs of aspiration during continuous tube feeding, and what is the primary reason frequent oral care is essential for dysphagia/tube-fed patients?',
+        targetAnswer: '• Signs of aspiration: Dusky skin color, shallow breathing, coughing/choking/gagging, wet or "gurgly" voice, drop in SpO2, or recurrent fever/pneumonia.\n• Role of frequent oral care: Reduces oropharyngeal bacterial colonization that causes aspiration pneumonia if micro-aspiration occurs.',
+        whyCorrect: 'Even when patients are NPO and receiving enteral tube feeds, micro-aspiration of bacteria-laden oral secretions is a leading cause of hospital-acquired pneumonia.',
+        whyWrong: [
+          'Common Pitfall 1: Assuming NPO patients do not need oral care.',
+          'Common Pitfall 2: Overlooking a subtle "wet/gurgly" voice quality after swallowing as an early dysphagia sign.'
+        ]
+      },
+      // 48. Concept - Nutrition, Enteral & TPN
+      {
+        id: 48,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'Which foods are richest in dietary antioxidants to neutralize free radicals and prevent oxidative cellular stress according to your notes?',
+        options: [
+          'Colorful fruits and vegetables (rich in Vitamins C and E, carotenoids, flavonoids, and selenium)',
+          'Processed meats, refined white sugars, and saturated fats',
+          'Routine high-dose synthetic antioxidant megavitamin pills without dietary changes',
+          'Sodium-rich canned broths and carbonated beverages'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes state that antioxidants (Vitamins C & E, selenium, carotenoids like beta-carotene/lycopene/lutein, flavonoids) neutralize free radicals by donating electrons, and a diet rich in fruits and vegetables is preferred over high-dose supplements.',
+        whyWrong: [
+          'Processed foods and saturated fats do not provide protective plant polyphenols or carotenoids.',
+          'Your notes specifically state: "evidence does not support routine high-dose antioxidant supplements for disease prevention."',
+          'Canned broths and sodas lack antioxidant vitamins and phytonutrients.'
+        ]
+      },
+      // 49. NCLEX - Fluids & Electrolytes
+      {
+        id: 49,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with hypervolemia and chronic heart failure has a serum sodium of 128 mEq/L. Which nursing intervention is most appropriate to address the root cause of this patient’s hyponatremia?',
+        options: [
+          'Implement prescribed fluid restriction and administer ordered diuretics to remove excess free water.',
+          'Encourage the patient to drink 3 liters of plain tap water daily to flush the kidneys.',
+          'Administer high-sodium canned soups and table salt with every meal.',
+          'Place the patient in a flat supine position to promote cerebral perfusion.'
+        ],
+        correctIndex: 0,
+        rootCause: 'In heart failure and fluid volume overload ("WET"), excess total body water dilutes extracellular sodium (dilutional hyponatremia). The patient actually has excess total body sodium and water, so restricting fluid and giving diuretics corrects the dilution.',
+        whyCorrect: 'Your notes list heart failure and water excess as causes of hyponatremia, and identify fluid restriction and diuretics as the primary treatments for fluid overload.',
+        whyWrong: [
+          'Drinking plain water worsens water intoxication and further lowers serum sodium, risking seizures.',
+          'Adding dietary sodium worsens fluid retention and pulmonary edema in heart failure.',
+          'Supine positioning worsens dyspnea and orthopnea in hypervolemia.'
+        ]
+      },
+      // 50. Active Recall - Fluids & Electrolytes
+      {
+        id: 50,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Explain the Rule of Nines percentages used in adults to estimate total body surface area (TBSA) burned when analyzing fluid loss.',
+        targetAnswer: '• Head & neck: 9%\n• Each arm: 9% (18% total for both arms)\n• Anterior trunk: 18%\n• Posterior trunk: 18%\n• Each leg: 18% (36% total for both legs)\n• Perineum: 1% (Total = 100%)',
+        whyCorrect: 'Burns damage capillary integrity and cause massive third-spacing and fluid volume deficit; the Rule of Nines estimates burn extent to guide fluid resuscitation.',
+        whyWrong: [
+          'Common Pitfall 1: Assigning 9% to each leg instead of 18% (9% anterior + 9% posterior).',
+          'Common Pitfall 2: Forgetting the 1% perineum allocation.'
+        ]
+      },
+      // 51. Concept - Nutrition, Enteral & TPN
+      {
+        id: 51,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'When caring for a client receiving continuous enteral nutrition via a feeding pump, how frequently should the feeding bag and tubing be changed, and what is the proper procedure for labeling the bag?',
+        options: [
+          'Change tubing/bag every 24 hours and label with date, start time, and nurse’s initials.',
+          'Change tubing/bag every 72 hours and label only with the patient’s room number.',
+          'Refill the existing bag continuously for 5 days without changing tubing to maintain a closed system.',
+          'Sterilize the feeding bag with alcohol wipes every 12 hours and reuse for 1 week.'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes specify changing continuous enteral feeding tubing and bags every 24 hours (per agency policy) and labeling the bag with the date, start time, and nurse’s initials after checking the expiration date.',
+        whyWrong: [
+          '72 hours allows bacterial proliferation in nutrient-rich enteral formula.',
+          'Continuously topping off an old bag for days causes microbial contamination and GI infection.',
+          'Enteral bags are single-use disposable systems, not sterilized and reused.'
+        ]
+      },
+      // 52. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 52,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A patient with an acute small bowel obstruction and paralytic ileus has been NPO for 5 days. The provider orders Enteral Nutrition via an NG tube. Why should the nurse question this order and advocate for Parenteral Nutrition (TPN) instead?',
+        options: [
+          'Enteral nutrition requires a functional GI tract; infusing formula into a paralytic ileus or bowel obstruction risks severe distention, vomiting, and aspiration.',
+          'TPN is always preferred over enteral nutrition because it has fewer infectious complications.',
+          'NG tubes cannot deliver protein or lipids to patients who have been NPO for more than 3 days.',
+          'Enteral formulas cause rebound hypoglycemia if the patient has an ileus.'
+        ],
+        correctIndex: 0,
+        rootCause: 'The core clinical rule is "if the gut works, use it." However, paralytic ileus and bowel obstruction represent a non-functional GI tract where enteral formula cannot be propelled or absorbed, making TPN mandatory.',
+        whyCorrect: 'Your notes explicitly list paralytic ileus, severe pancreatitis, and short bowel syndrome as non-functional GI conditions requiring TPN via central venous access rather than enteral feeding.',
+        whyWrong: [
+          'Enteral nutrition—not TPN—is preferred when the gut works because enteral nutrition preserves gut mucosa and has fewer systemic infection risks.',
+          'Enteral formulas provide complete proteins, carbohydrates, and lipids when the GI tract is functional.',
+          'Rebound hypoglycemia is a complication of abrupt TPN cessation, not enteral feeding.'
+        ]
+      },
+      // 53. Active Recall - Fluids & Electrolytes
+      {
+        id: 53,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'Compare the three tonicity states (Hypotonic, Isotonic, Hypertonic) regarding particle concentration relative to cells and their resulting effect on cell size.',
+        targetAnswer: '• Hypotonic: Fewer particles relative to fluid → Fluid shifts INTO cells → Cells SWELL (risk of cerebral edema).\n• Isotonic: Same concentration as body fluid → Equilibrium, NO net fluid shift.\n• Hypertonic: More particles relative to fluid → Fluid shifts OUT of cells → Cells SHRINK (dehydrate).',
+        whyCorrect: 'Understanding osmosis (water moving from lower solute concentration to higher solute concentration) explains why rapid shifts in serum tonicity endanger brain cells.',
+        whyWrong: [
+          'Common Pitfall 1: Thinking hypotonic fluid shrinks cells; hypotonic fluid has less solute outside, so water moves INTO cells and swells them.',
+          'Common Pitfall 2: Forgetting that brain cells are uniquely vulnerable to swelling (cerebral edema) or shrinking (osmotic demyelination).'
+        ]
+      },
+      // 54. Concept - Nutrition, Enteral & TPN
+      {
+        id: 54,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A client with chronic kidney disease is placed on a Renal therapeutic diet. Which dietary modification is most characteristic of a renal diet based on your notes?',
+        options: [
+          'Controlled intake of protein, potassium, phosphorus, sodium, and fluid tailored to lab values',
+          'High potassium, high phosphorus, and unrestricted fluid intake to flush the nephrons',
+          'Unlimited red meat and dairy products to compensate for urinary protein loss',
+          'High-sodium broth and dried fruits to maintain serum osmolarity'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes define a Renal diet as controlled protein, potassium, phosphorus, sodium, and fluid individualized by stage of kidney disease and laboratory values.',
+        whyWrong: [
+          'Failing kidneys cannot excrete potassium, phosphorus, sodium, or excess fluid; high intake causes lethal hyperkalemia, hyperphosphatemia, and fluid overload.',
+          'Red meat and dairy are high in protein and phosphorus, which accumulate in renal failure.',
+          'Dried fruits are concentrated sources of potassium, and high-sodium broth worsens fluid retention.'
+        ]
+      },
+      // 55. NCLEX - Fluids & Electrolytes
+      {
+        id: 55,
+        type: 'nclex',
+        topic: 'Fluids & Electrolytes',
+        stem: 'A patient with untreated Diabetes Insipidus (DI) is excreting 6 liters of dilute urine per day and is unable to access water independently. Lab work shows serum sodium 156 mEq/L, restlessness, irritability, and dry mucous membranes. What is the underlying mechanism of this electrolyte emergency?',
+        options: [
+          'Lack of ADH causes massive pure-water loss through the kidneys, concentrating extracellular sodium (hypernatremia).',
+          'Excessive ADH secretion causes water retention and dilutional hyponatremia.',
+          'Excess aldosterone is causing severe potassium retention and bradycardia.',
+          'Hyperglycemia is drawing potassium into the intracellular space.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Diabetes Insipidus involves deficient Antidiuretic Hormone (ADH), preventing renal water reabsorption. Losing large volumes of solute-free water leaves sodium behind in the blood, causing hypernatremia (>145 mEq/L) and cellular dehydration.',
+        whyCorrect: 'Your notes identify Diabetes Insipidus and inadequate water intake as key causes of hypernatremia, producing thirst, dry mucous membranes, restlessness, irritability, and risk of seizures/coma.',
+        whyWrong: [
+          'Excessive ADH is SIADH, which causes water retention and hyponatremia (<135 mEq/L).',
+          'Aldosterone causes potassium excretion, not retention.',
+          'Diabetes Insipidus is an ADH/water disorder, not a blood glucose/insulin disorder.'
+        ]
+      },
+      // 56. Active Recall - Nutrition, Enteral & TPN
+      {
+        id: 56,
+        type: 'recall',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'Identify the two nutritional concepts: Anabolism vs. Catabolism, and name the specific clinical tip from your notes regarding a food that encourages wound healing.',
+        targetAnswer: '• Anabolism: Building-up metabolic process (synthesizing tissues/proteins).\n• Catabolism: Breaking-down metabolic process (releasing energy/degrading tissues).\n• Clinical Tip for wound healing: Eggs encourage wound healing (high-quality complete protein).',
+        whyCorrect: 'Severe trauma, burns, and surgery trigger catabolism; adequate complete protein (such as eggs, meat, fish, dairy) is required to shift the body back into anabolic tissue repair.',
+        whyWrong: [
+          'Common Pitfall 1: Confusing anabolism (building) with catabolism (breaking down).',
+          'Common Pitfall 2: Overlooking specific clinical pearls from handwritten notes such as "Eggs encourage wound healing."'
+        ]
+      },
+      // 57. Concept - Nutrition, Enteral & TPN
+      {
+        id: 57,
+        type: 'concept',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'Which population is at particularly high risk for Vitamin B12 deficiency according to your nursing nutrition notes?',
+        options: [
+          'Older adults, individuals with gastrointestinal malabsorption, and patients following strict vegan diets',
+          'Healthy young adults eating a balanced omnivorous diet',
+          'Patients taking daily calcium and Vitamin D supplements',
+          'Individuals consuming high amounts of citrus fruits and leafy greens'
+        ],
+        correctIndex: 0,
+        whyCorrect: 'Your notes explicitly highlight that Vitamin B12 deficiency is common in older adults (due to decreased intrinsic factor/gastric acid) and those with malabsorption or vegan diets (since B12 is found primarily in animal products).',
+        whyWrong: [
+          'Healthy adults aged 18–40 on balanced diets generally have lower nutritional risk.',
+          'Calcium and Vitamin D support bone health and do not cause B12 deficiency.',
+          'Citrus and leafy greens provide Vitamin C and folate, not B12.'
+        ]
+      },
+      // 58. NCLEX - ABGs & Acid-Base
+      {
+        id: 58,
+        type: 'nclex',
+        topic: 'ABGs & Acid-Base',
+        stem: 'A patient with severe, prolonged diarrhea for 4 days presents with hypotension, warm flushed skin, deep rapid breathing, and ABGs of pH 7.26, PaCO2 30 mmHg, and HCO3- 14 mEq/L. What is the primary acid-base disorder and its compensatory status?',
+        options: [
+          'Partially compensated metabolic acidosis caused by excessive loss of alkaline bicarbonate in stool',
+          'Uncompensated respiratory alkalosis caused by hyperventilation',
+          'Partially compensated metabolic alkalosis caused by gastric acid loss',
+          'Fully compensated respiratory acidosis caused by CO2 retention'
+        ],
+        correctIndex: 0,
+        rootCause: 'Intestinal secretions below the stomach are rich in alkaline bicarbonate (HCO3-). Prolonged diarrhea depletes HCO3- (<22 mEq/L), dropping pH (<7.35) into metabolic acidosis. The lungs compensate by hyperventilating (PaCO2 drops to 30 mmHg), but pH is still <7.35 (partially compensated).',
+        whyCorrect: 'pH is acidic (7.26) and HCO3- is low (14 mEq/L) in the same direction (ROME = Metabolic Equal). Because PaCO2 has dropped below 35 mmHg in an attempt to compensate—yet pH remains abnormal—it is partially compensated metabolic acidosis.',
+        whyWrong: [
+          'In respiratory alkalosis, pH would be > 7.45, not 7.26.',
+          'Gastric acid loss (vomiting/NG suction) causes metabolic alkalosis (high pH, high HCO3-).',
+          'Full compensation requires pH to return within the normal 7.35–7.45 range.'
+        ]
+      },
+      // 59. Active Recall - Fluids & Electrolytes
+      {
+        id: 59,
+        type: 'recall',
+        topic: 'Fluids & Electrolytes',
+        stem: 'State the approximate distribution of Total Body Water between Intracellular Fluid (ICF) and Extracellular Fluid (ECF), and name the three sub-compartments of ECF.',
+        targetAnswer: '• Intracellular Fluid (ICF): ~2/3 of total body water (inside cells; primary cation = K+).\n• Extracellular Fluid (ECF): ~1/3 of total body water (outside cells; primary cation = Na+, primary anion = Cl-).\n• Three ECF sub-compartments: (1) Interstitial (between cells/tissues), (2) Intravascular (plasma in blood vessels), and (3) Transcellular (CSF, synovial, peritoneal, pleural, pericardial fluids).',
+        whyCorrect: 'Knowing fluid compartments clarifies how third-spacing (fluid trapped in transcellular or interstitial spaces) causes intravascular hypovolemia without actual external fluid loss.',
+        whyWrong: [
+          'Common Pitfall 1: Reversing the fractions (ICF is 2/3, ECF is 1/3).',
+          'Common Pitfall 2: Forgetting transcellular fluids (CSF, peritoneal, pleural, synovial).'
+        ]
+      },
+      // 60. NCLEX - Nutrition, Enteral & TPN
+      {
+        id: 60,
+        type: 'nclex',
+        topic: 'Nutrition, Enteral & TPN',
+        stem: 'A nurse is preparing to administer an intermittent bolus feeding via a nasogastric tube. Before pouring the formula, the nurse aspirates gastric fluid with a pH of 7.8 and notes the external tube length at the naris has increased by 6 cm since the previous shift. What is the priority nursing action?',
+        options: [
+          'Hold the feeding and obtain radiographic confirmation because the tube has likely migrated out of the stomach.',
+          'Proceed with the bolus feeding slowly since a pH of 7.8 indicates normal gastric acidity.',
+          'Advance the tube 6 cm further into the naris and immediately begin the feeding.',
+          'Flush the tube with 30 mL of carbonated soda to lower the gastric pH.'
+        ],
+        correctIndex: 0,
+        rootCause: 'Normal gastric juice is acidic (pH ≤ 5.0–5.5). An alkaline aspirate (pH 7.8) combined with a 6 cm increase in external tube length indicates the tip has migrated upward into the esophagus or respiratory tract.',
+        whyCorrect: 'Your notes emphasize verifying external tube length against the documented mark and checking gastric aspirate pH (should be acidic, ≤ 5.0–5.5) before every intermittent feeding; migration requires holding feeds and re-verifying placement via X-ray.',
+        whyWrong: [
+          'A pH of 7.8 is alkaline (respiratory or intestinal), not acidic gastric fluid; infusing formula could cause fatal aspiration.',
+          'Blindly pushing a displaced tube back in risks coiling or tracheal entry without radiographic verification.',
+          'Carbonated soda does not safely verify placement or correct tube migration.'
+        ]
+      }
+    ];
+
+    /**
+     * ============================================================================
+     * STATE MANAGEMENT & STRATIFIED SHUFFLE ENGINE
+     * ============================================================================
+     */
+    let selectedTopic = 'ALL';
+    let selectedCount = 20;
+    let activeQuiz = [];
+    let currentIndex = 0;
+    let score = 0;
+    let answeredCount = 0;
+    let userResponses = []; // Stores { question, isCorrect, userChoiceText, correctChoiceText }
+
+    // Fisher-Yates unbiased shuffle
+    function fisherYatesShuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // Topic Selector Handler
+    function selectTopic(topic) {
+      selectedTopic = topic;
+      document.querySelectorAll('.topic-btn').forEach(btn => {
+        const isMatch = btn.dataset.topic === topic;
+        btn.className = isMatch
+          ? 'topic-btn active-topic text-left p-3.5 rounded-xl border-2 border-indigo-600 bg-indigo-50/60 transition'
+          : 'topic-btn text-left p-3.5 rounded-xl border border-slate-200 hover:border-slate-300 bg-white transition';
+        const titleEl = btn.querySelector('div:first-child');
+        const subEl = btn.querySelector('div:last-child');
+        if (titleEl) titleEl.className = isMatch ? 'font-bold text-sm text-indigo-950' : 'font-bold text-sm text-slate-800';
+        if (subEl) subEl.className = isMatch ? 'text-xs text-indigo-700 mt-0.5' : 'text-xs text-slate-500 mt-0.5';
+      });
+      updatePoolNotice();
+    }
+
+    // Question Count Selector Handler
+    function selectCount(count) {
+      selectedCount = count;
+      document.querySelectorAll('.count-btn').forEach(btn => {
+        const isMatch = Number(btn.dataset.count) === count;
+        btn.className = isMatch
+          ? 'count-btn py-3 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50/70 font-bold text-indigo-900 text-sm sm:text-base transition'
+          : 'count-btn py-3 px-2 rounded-xl border border-slate-200 bg-white hover:border-indigo-400 font-bold text-slate-800 text-sm sm:text-base transition';
+      });
+      updatePoolNotice();
+    }
+
+    function updatePoolNotice() {
+      const pool = selectedTopic === 'ALL'
+        ? QUESTION_BANK
+        : QUESTION_BANK.filter(q => q.topic === selectedTopic);
+      const actualCount = Math.min(selectedCount, pool.length);
+      const notice = document.getElementById('poolNotice');
+      if (selectedTopic !== 'ALL' && selectedCount > pool.length) {
+        notice.textContent = `Note: "${selectedTopic}" contains ${pool.length} questions total. All ${pool.length} will be shuffled and interleaved.`;
+      } else {
+        notice.textContent = `Your ${actualCount}-question set will evenly interleave ~50% NCLEX Root-Cause Cases, ~25% Active Recall Prompts, and ~25% Concept Checks.`;
+      }
+    }
+
+    /**
+     * Builds an evenly interleaved, stratified random set of questions
+     * so Active Recall and NCLEX cases are evenly mixed on every run.
+     */
+    function buildStratifiedQuiz(topic, desiredCount) {
+      const filtered = topic === 'ALL'
+        ? [...QUESTION_BANK]
+        : QUESTION_BANK.filter(q => q.topic === topic);
+
+      const totalAvailable = filtered.length;
+      const targetN = Math.min(desiredCount, totalAvailable);
+
+      // Partition by question type and shuffle each bucket
+      const nclexPool = fisherYatesShuffle(filtered.filter(q => q.type === 'nclex'));
+      const recallPool = fisherYatesShuffle(filtered.filter(q => q.type === 'recall'));
+      const conceptPool = fisherYatesShuffle(filtered.filter(q => q.type === 'concept'));
+
+      // Calculate proportional counts (~50% NCLEX, ~25% Recall, ~25% Concept)
+      let nNclex = Math.min(nclexPool.length, Math.round(targetN * 0.5));
+      let nRecall = Math.min(recallPool.length, Math.round(targetN * 0.25));
+      let nConcept = Math.min(conceptPool.length, targetN - nNclex - nRecall);
+
+      // Top up if rounding or topic filtering left any deficit
+      let pickedNclex = nclexPool.slice(0, nNclex);
+      let pickedRecall = recallPool.slice(0, nRecall);
+      let pickedConcept = conceptPool.slice(0, nConcept);
+
+      let remainingPool = fisherYatesShuffle([
+        ...nclexPool.slice(nNclex),
+        ...recallPool.slice(nRecall),
+        ...conceptPool.slice(nConcept)
+      ]);
+
+      while (pickedNclex.length + pickedRecall.length + pickedConcept.length < targetN && remainingPool.length > 0) {
+        const extra = remainingPool.pop();
+        if (extra.type === 'nclex') pickedNclex.push(extra);
+        else if (extra.type === 'recall') pickedRecall.push(extra);
+        else pickedConcept.push(extra);
+      }
+
+      // Evenly interleave pattern: [NCLEX, Recall, NCLEX, Concept] cycle
+      const interleaved = [];
+      let iN = 0, iR = 0, iC = 0;
+      while (interleaved.length < targetN) {
+        if (iN < pickedNclex.length) interleaved.push(pickedNclex[iN++]);
+        if (interleaved.length >= targetN) break;
+        if (iR < pickedRecall.length) interleaved.push(pickedRecall[iR++]);
+        if (interleaved.length >= targetN) break;
+        if (iN < pickedNclex.length) interleaved.push(pickedNclex[iN++]);
+        if (interleaved.length >= targetN) break;
+        if (iC < pickedConcept.length) interleaved.push(pickedConcept[iC++]);
+      }
+
+      // Shuffle multiple-choice options for each MCQ question so letter positions vary every run
+      return interleaved.map(q => {
+        if (q.type === 'recall') {
+          return { ...q };
+        }
+        const indexedOptions = q.options.map((text, idx) => ({
+          text,
+          isCorrect: idx === q.correctIndex,
+          wrongReason: idx === q.correctIndex ? null : q.whyWrong[idx < q.correctIndex ? idx : idx - 1]
+        }));
+        const shuffledOptions = fisherYatesShuffle(indexedOptions);
+        return {
+          ...q,
+          shuffledOptions
+        };
+      });
+    }
+
+    // Start Quiz
+    function startQuiz() {
+      activeQuiz = buildStratifiedQuiz(selectedTopic, selectedCount);
+      currentIndex = 0;
+      score = 0;
+      answeredCount = 0;
+      userResponses = [];
+
+      document.getElementById('setupView').classList.add('hidden');
+      document.getElementById('summaryView').classList.add('hidden');
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('headerStats').classList.remove('hidden');
+      document.getElementById('headerStats').classList.add('flex');
+
+      updateHeaderStats();
+      renderQuestion();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeaderStats() {
+      document.getElementById('liveScore').textContent = score;
+      document.getElementById('liveAnswered').textContent = answeredCount;
+    }
+
+    // Render Current Question
+    function renderQuestion() {
+      const q = activeQuiz[currentIndex];
+      const total = activeQuiz.length;
+
+      // Update Progress & Badges
+      document.getElementById('qCounter').textContent = `Question ${currentIndex + 1} of ${total}`;
+      document.getElementById('qTopicBadge').textContent = q.topic;
+      const pct = Math.round(((currentIndex + 1) / total) * 100);
+      document.getElementById('progressBar').style.width = `${pct}%`;
+
+      const typeBadge = document.getElementById('qTypeBadge');
+      if (q.type === 'nclex') {
+        typeBadge.textContent = 'NCLEX Root-Cause Analysis';
+        typeBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200';
+      } else if (q.type === 'recall') {
+        typeBadge.textContent = 'Active Recall Check';
+        typeBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200';
+      } else {
+        typeBadge.textContent = 'Clinical Concept Check';
+        typeBadge.className = 'text-xs font-bold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200';
+      }
+
+      document.getElementById('questionStem').textContent = q.stem;
+
+      // Reset Rationale & Next Button
+      document.getElementById('rationaleBox').classList.add('hidden');
+      document.getElementById('rootCauseCallout').classList.add('hidden');
+      document.getElementById('nextBtnWrap').classList.add('hidden');
+      document.getElementById('nextBtnLabel').textContent = currentIndex === total - 1 ? 'View Final Results' : 'Next Question';
+
+      const mcqContainer = document.getElementById('mcqContainer');
+      const recallContainer = document.getElementById('recallContainer');
+
+      if (q.type === 'recall') {
+        mcqContainer.classList.add('hidden');
+        recallContainer.classList.remove('hidden');
+        document.getElementById('recallInput').value = '';
+        document.getElementById('recallInput').disabled = false;
+        document.getElementById('revealBtnWrap').classList.remove('hidden');
+        document.getElementById('recallRevealedBox').classList.add('hidden');
+        document.getElementById('selfGradeControls').classList.remove('hidden');
+      } else {
+        recallContainer.classList.add('hidden');
+        mcqContainer.classList.remove('hidden');
+        mcqContainer.innerHTML = '';
+
+        const letters = ['A', 'B', 'C', 'D'];
+        q.shuffledOptions.forEach((opt, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-slate-200 hover:border-indigo-400 hover:bg-slate-50/80 transition flex items-start gap-3.5 group';
+          btn.onclick = () => handleMcqAnswer(idx);
+
+          btn.innerHTML = `
+            <span class="option-letter shrink-0 w-8 h-8 rounded-lg bg-slate-100 group-hover:bg-indigo-100 group-hover:text-indigo-700 text-slate-700 font-bold text-sm flex items-center justify-center transition">
+              ${letters[idx]}
+            </span>
+            <span class="text-sm sm:text-base text-slate-800 font-medium leading-snug pt-1">
+              ${opt.text}
+            </span>
+          `;
+          mcqContainer.appendChild(btn);
+        });
+      }
+    }
+
+    // Handle Multiple Choice Answer Selection
+    function handleMcqAnswer(chosenIdx) {
+      const q = activeQuiz[currentIndex];
+      const buttons = document.querySelectorAll('.option-card');
+      const chosenOption = q.shuffledOptions[chosenIdx];
+      const isCorrect = chosenOption.isCorrect;
+
+      // Disable all option buttons and style feedback
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('hover:border-indigo-400', 'hover:bg-slate-50/80');
+        const opt = q.shuffledOptions[idx];
+        const letterBadge = btn.querySelector('.option-letter');
+
+        if (opt.isCorrect) {
+          btn.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-emerald-500 bg-emerald-50/80 flex items-start gap-3.5';
+          letterBadge.className = 'option-letter shrink-0 w-8 h-8 rounded-lg bg-emerald-600 text-white font-bold text-sm flex items-center justify-center';
+          letterBadge.textContent = '✓';
+        } else if (idx === chosenIdx && !opt.isCorrect) {
+          btn.className = 'option-card w-full text-left p-4 rounded-xl border-2 border-rose-500 bg-rose-50/80 flex items-start gap-3.5';
+          letterBadge.className = 'option-letter shrink-0 w-8 h-8 rounded-lg bg-rose-600 text-white font-bold text-sm flex items-center justify-center';
+          letterBadge.textContent = '✕';
+        } else {
+          btn.className = 'option-card w-full text-left p-4 rounded-xl border border-slate-200 bg-slate-50/50 opacity-65 flex items-start gap-3.5';
+        }
+      });
+
+      // Record Score
+      answeredCount++;
+      if (isCorrect) score++;
+      updateHeaderStats();
+
+      const correctOpt = q.shuffledOptions.find(o => o.isCorrect);
+      userResponses.push({
+        question: q,
+        isCorrect,
+        userChoiceText: chosenOption.text,
+        correctChoiceText: correctOpt.text
+      });
+
+      // Populate Rationale Box
+      showRationale(q, isCorrect);
+    }
+
+    // Reveal Active Recall Answer
+    function revealRecallAnswer() {
+      const q = activeQuiz[currentIndex];
+      document.getElementById('recallInput').disabled = true;
+      document.getElementById('revealBtnWrap').classList.add('hidden');
+      document.getElementById('recallRevealedBox').classList.remove('hidden');
+
+      // Format target answer line breaks cleanly
+      const targetEl = document.getElementById('recallTargetAnswer');
+      targetEl.innerHTML = q.targetAnswer.replace(/\n/g, '<br>');
+    }
+
+    // Self-Grade Active Recall
+    function gradeRecall(gotItRight) {
+      const q = activeQuiz[currentIndex];
+      document.getElementById('selfGradeControls').classList.add('hidden');
+
+      answeredCount++;
+      if (gotItRight) score++;
+      updateHeaderStats();
+
+      const typedInput = document.getElementById('recallInput').value.trim();
+      userResponses.push({
+        question: q,
+        isCorrect: gotItRight,
+        userChoiceText: typedInput ? `Your recall note: "${typedInput}"` : 'Self-graded Active Recall',
+        correctChoiceText: q.targetAnswer
+      });
+
+      showRationale(q, gotItRight);
+    }
+
+    // Populate and Display Rationale Box
+    function showRationale(q, isCorrect) {
+      const rationaleBox = document.getElementById('rationaleBox');
+      const resultBanner = document.getElementById('resultBanner');
+
+      if (isCorrect) {
+        resultBanner.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2.5 bg-emerald-100/80 text-emerald-900 border border-emerald-200';
+        resultBanner.innerHTML = `<span class="text-base">✓</span> <span>${q.type === 'recall' ? 'Marked as Recalled Correctly!' : 'Correct! Clinical reasoning on point.'}</span>`;
+      } else {
+        resultBanner.className = 'px-4 py-3 rounded-xl font-bold text-sm flex items-center gap-2.5 bg-rose-100/80 text-rose-900 border border-rose-200';
+        resultBanner.innerHTML = `<span class="text-base">!</span> <span>${q.type === 'recall' ? 'Flagged for Review — Review the note rationale below.' : 'Incorrect — Review the root cause and distractor rationales below.'}</span>`;
+      }
+
+      // Root Cause Callout for NCLEX cases
+      const rootCauseCallout = document.getElementById('rootCauseCallout');
+      if (q.type === 'nclex' && q.rootCause) {
+        rootCauseCallout.classList.remove('hidden');
+        document.getElementById('rootCauseText').textContent = q.rootCause;
+      } else {
+        rootCauseCallout.classList.add('hidden');
+      }
+
+      document.getElementById('whyCorrectText').textContent = q.whyCorrect;
+
+      const whyWrongHeader = document.getElementById('whyWrongHeader');
+      const whyWrongList = document.getElementById('whyWrongList');
+      whyWrongList.innerHTML = '';
+
+      if (q.type === 'recall') {
+        whyWrongHeader.textContent = 'Common Exam Pitfalls & Memory Traps';
+        q.whyWrong.forEach(item => {
+          const li = document.createElement('li');
+          li.className = 'flex items-start gap-2';
+          li.innerHTML = `<span class="text-amber-600 font-bold mt-0.5">•</span><span>${item}</span>`;
+          whyWrongList.appendChild(li);
+        });
+      } else {
+        whyWrongHeader.textContent = 'Why the Other Options Are Incorrect';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.shuffledOptions.forEach((opt, idx) => {
+          if (!opt.isCorrect) {
+            const li = document.createElement('li');
+            li.className = 'flex items-start gap-2';
+            li.innerHTML = `<span class="font-bold text-rose-700 shrink-0">Option ${letters[idx]}:</span><span>${opt.wrongReason}</span>`;
+            whyWrongList.appendChild(li);
+          }
+        });
+      }
+
+      rationaleBox.classList.remove('hidden');
+      document.getElementById('nextBtnWrap').classList.remove('hidden');
+      rationaleBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    // Advance to Next Question or Summary
+    function nextQuestion() {
+      if (currentIndex < activeQuiz.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showSummary();
+      }
+    }
+
+    // Render End-of-Quiz Summary
+    function showSummary() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('summaryView').classList.remove('hidden');
+
+      const total = activeQuiz.length;
+      const missed = total - score;
+      const pct = Math.round((score / total) * 100);
+
+      document.getElementById('finalPct').textContent = `${pct}%`;
+      document.getElementById('finalCorrect').textContent = score;
+      document.getElementById('finalMissed').textContent = missed;
+      document.getElementById('summaryBadgeIcon').textContent = pct >= 80 ? '★' : '✓';
+
+      // Breakdown by Topic
+      const topics = ['Fluids & Electrolytes', 'ABGs & Acid-Base', 'Nutrition, Enteral & TPN'];
+      const topicList = document.getElementById('topicBreakdownList');
+      topicList.innerHTML = '';
+
+      topics.forEach(t => {
+        const items = userResponses.filter(r => r.question.topic === t);
+        if (items.length > 0) {
+          const right = items.filter(r => r.isCorrect).length;
+          const tPct = Math.round((right / items.length) * 100);
+          topicList.innerHTML += `
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                <span>${t}</span>
+                <span>${right}/${items.length} (${tPct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full bg-indigo-600 rounded-full" style="width: ${tPct}%"></div>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      // Breakdown by Question Style
+      const types = [
+        { key: 'nclex', label: 'NCLEX Root-Cause Cases', color: 'bg-indigo-600' },
+        { key: 'recall', label: 'Active Recall Prompts', color: 'bg-amber-500' },
+        { key: 'concept', label: 'Clinical Concept Checks', color: 'bg-emerald-600' }
+      ];
+      const typeList = document.getElementById('typeBreakdownList');
+      typeList.innerHTML = '';
+
+      types.forEach(tp => {
+        const items = userResponses.filter(r => r.question.type === tp.key);
+        if (items.length > 0) {
+          const right = items.filter(r => r.isCorrect).length;
+          const tpPct = Math.round((right / items.length) * 100);
+          typeList.innerHTML += `
+            <div>
+              <div class="flex justify-between font-semibold text-slate-700 mb-1">
+                <span>${tp.label}</span>
+                <span>${right}/${items.length} (${tpPct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+                <div class="h-full ${tp.color} rounded-full" style="width: ${tpPct}%"></div>
+              </div>
+            </div>
+          `;
+        }
+      });
+
+      // Missed Questions Review
+      const missedItems = userResponses.filter(r => !r.isCorrect);
+      const missedSection = document.getElementById('missedReviewSection');
+      const missedContainer = document.getElementById('missedQuestionsContainer');
+      document.getElementById('missedCountPill').textContent = `${missedItems.length} Item${missedItems.length === 1 ? '' : 's'}`;
+      missedContainer.innerHTML = '';
+
+      if (missedItems.length === 0) {
+        missedContainer.innerHTML = `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-6 text-center text-emerald-900 font-semibold">
+            Outstanding! You answered every question in this shuffled set correctly.
+          </div>
+        `;
+      } else {
+        missedItems.forEach((item, idx) => {
+          const q = item.question;
+          const card = document.createElement('div');
+          card.className = 'bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 card-shadow space-y-3';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-md bg-rose-100 text-rose-800">Missed #${idx + 1}</span>
+              <span class="text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-700">${q.topic}</span>
+            </div>
+            <p class="font-bold text-slate-900 text-sm sm:text-base">${q.stem}</p>
+            <div class="text-xs sm:text-sm p-3 rounded-xl bg-rose-50/70 border border-rose-200 text-rose-900">
+              <strong>Your Response:</strong> ${item.userChoiceText}
+            </div>
+            <div class="text-xs sm:text-sm p-3 rounded-xl bg-emerald-50/70 border border-emerald-200 text-emerald-950">
+              <strong>Correct Answer:</strong> ${item.correctChoiceText.replace(/\n/g, '<br>')}
+            </div>
+            ${q.rootCause ? `<div class="text-xs sm:text-sm p-3 rounded-xl bg-indigo-50/70 border border-indigo-200 text-indigo-950"><strong>Root Cause:</strong> ${q.rootCause}</div>` : ''}
+            <p class="text-xs sm:text-sm text-slate-700 leading-relaxed"><strong>Rationale:</strong> ${q.whyCorrect}</p>
+          `;
+          missedContainer.appendChild(card);
+        });
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Navigation & Modal Helpers
+    function confirmExitQuiz() {
+      if (!document.getElementById('quizView').classList.contains('hidden')) {
+        document.getElementById('exitModal').classList.remove('hidden');
+      } else {
+        returnToSetup();
+      }
+    }
+
+    function closeExitModal() {
+      document.getElementById('exitModal').classList.add('hidden');
+    }
+
+    function confirmReturnToSetup() {
+      closeExitModal();
+      returnToSetup();
+    }
+
+    function returnToSetup() {
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('summaryView').classList.add('hidden');
+      document.getElementById('headerStats').classList.add('hidden');
+      document.getElementById('headerStats').classList.remove('flex');
+      document.getElementById('setupView').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
